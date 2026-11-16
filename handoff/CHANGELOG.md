@@ -17,6 +17,8 @@ Add an entry for every change to code, configs or decisions: date, who, what, wh
   `08_plan_to_18Nov.md` §4 were replaced by measured ones.
 - **Queue launched** (tmux `sbw-queue`, `~/sbw-ollama/queue_phaseA.sh`): pilot q8_0 → `pilot_decision.py` → pilot
   q4_K_M → Study 1 q8_0 → Study 1 q4_K_M. Study 1 starts only on GO; `run_config.py` also refuses without GO.
+- **G6 (14:48 JST): pilot decision GO** (F1, F2, F3 pass; F3 through C1 only; no ceiling). Pilot q4_K_M started
+  05:48 UTC; Study 1 follows automatically.
 - No harness, config, prompt, rule or threshold changed.
 
 ## 2026-11-16 — Claude (OpenResearch agent): Phase A attempt stopped at G0
