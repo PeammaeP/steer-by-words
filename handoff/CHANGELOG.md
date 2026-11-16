@@ -2,6 +2,18 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-16 — Claude (OpenResearch agent): Phase A attempt stopped at G0
+
+- **Step 1 (dataset), 12:40 JST:** cloned SPG into `data/SketchX-PRIS-Dataset`, checked out `19f3fe7e…`;
+  `house.ndjson` sha256 = `32e5ef9b…a079a819a` (PASS). Not committed (`.gitignore`).
+- **G0, 12:41 JST: FAIL.** The machine is an NVIDIA DGX Spark (GB10, aarch64, native Ubuntu 24.04.4), not the
+  RTX 5080 under WSL2 that Phase A and `config/rtx5080/` are written for; Ollama is not installed; and another
+  workload (a vLLM container, 21,963 MiB) is on the GPU. Measurements in `DECISIONS.md`, Phase A table.
+- **Stopped** under the stop rule ("any gate failing"). Not done: Ollama install or service restart, model pulls,
+  `uv sync`, G2, G3, G4, pilot, Study 1, analysis. No config, harness file, prompt, rule or threshold changed.
+  No run directory exists. Report: `handoff/09_results_phase_A.md`.
+- No code changed, so `validate_all.sh` was not re-run.
+
 ## 2026-11-14 — Claude: owner's decisions of 14 Nov; two-phase run plan (package v3)
 
 - **Decisions recorded** (`DECISIONS.md`): perp is the primary rule (D2); Progress 2 on 18 Nov (D8); the precision

@@ -40,6 +40,8 @@ IDs refer to `03_open_questions.md`.
 | | G4 | determinism: `compare_runs.py` exit code for the two runs of each `01_determinism_*` config | |
 | | G4 | `ollama show --template` identical for the q8_0 and q4_K_M tags? | |
 | | G6 | pilot decision (`runs/rtx5080/pilot/pilot_decision.json`): decision and the checks | |
+| 2026-11-16 12:40 JST | G1 (data part) | `git clone` SPG, `checkout 19f3fe7ef86af47804b0d5c189936823244a7d1e`, `sha256sum "Perceptual Grouping/house.ndjson"` (host `spark-9752`, see G0 row) | `32e5ef9b29590175cee6df16a089a0b0b9c2c4e1429e5bd7a5202c3a079a819a`, HEAD `19f3fe7e…`: **PASS** (matches). Data not committed. |
+| 2026-11-16 12:41 JST | G0 | `nvidia-smi`; `/proc/version`; `/etc/dgx-release`; `command -v ollama`; `systemctl status ollama` | **FAIL.** (1) GPU is `NVIDIA GB10` (driver 580.142, CUDA 13.0), host `NVIDIA DGX Spark` (DGX OS 7.2.3), Ubuntu 24.04.4 native on aarch64, kernel 6.17.0-1014-nvidia; **not** an RTX 5080, **not** WSL2 (`/usr/lib/wsl/lib/nvidia-smi` absent). (2) Ollama is **not installed** (no binary, no `ollama.service`). (3) The GPU is **not free**: `nvidia-smi` lists `VLLM::EngineCore` using 21,963 MiB (Docker container `nvcr.io/nvidia/vllm:26.02-py3`, up 7 days) and a `ray-worker-spark-9752` container is running. Queue stopped at G0; nothing was installed, pulled or run on the GPU. Recorded by Claude (OpenResearch agent). |
 
 ### Phase B: two GB10 servers, `config/gb10/` (when available)
 
