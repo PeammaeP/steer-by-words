@@ -1,0 +1,18 @@
+<section id="rw-sketch" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1F5AA6">2 · Related work</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">Related Work: Co-Sketching and Sketch-Based Control</h2>
+</div>
+<table style="font-size:24px;color:#2E3A48">
+<tr style="background:#EEF1F5"><th style="width:26%">Work</th><th style="width:42%">What it shows</th><th style="width:32%">What it leaves open</th></tr>
+<tr><td><b>SketchAgent</b> · Vinker et al., CVPR 2025 [1]</td><td>Training-free sequential sketching on a 50 × 50 grid; strokes carry short part tags; chat editing 92% on 54 sketches</td><td>How edit success was judged; messy user sketches; why edits fail</td></tr>
+<tr><td><b>CoSketcher</b> · Mei et al., Pacific Graphics 2025 [2]</td><td>Gives its model part IDs and layout boxes</td><td>Ablations remove components; no matched comparison with a baseline input</td></tr>
+<tr><td><b>collabdraw</b> · Fan et al., C&amp;C 2019 [3]</td><td>Turn-taking human–AI sketching, scored by how recognisable the result is</td><td>Whether the agent follows the user’s parts and positions</td></tr>
+<tr><td><b>SketchFlex</b> · Lin et al., CHI 2025 [4]</td><td>Region sketches plus inferred semantic prompts for image generation; 12-person study: better match to intent and lower cognitive load than a region-to-image baseline</td><td>Generates images from regions; does not edit a freehand line drawing</td></tr>
+<tr><td><b>SPG dataset</b> · Li et al., IEEE TIP 2019 [5]</td><td>25 categories × 800 freehand sketches with a part label on every stroke</td><td>Our test bed: its labels stand in for user naming offline</td></tr>
+</table>
+<div style="flex:1"></div>
+<p style="font-size:28px;line-height:1.4;color:#172230">Takeaway: no study we found isolates whether part labels make edits land where people mean.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Final proposal · I665E</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">6</p>
+</section>

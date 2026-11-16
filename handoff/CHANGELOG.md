@@ -1,0 +1,58 @@
+# Changelog
+
+Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
+
+## 2026-11-14 — Claude: owner's decisions of 14 Nov; two-phase run plan (package v3)
+
+- **Decisions recorded** (`DECISIONS.md`): perp is the primary rule (D2); Progress 2 on 18 Nov (D8); the precision
+  design (D11) and floor rule (D5) delegated to Claude; D4, D6, D7 inside that design; D3 and D9 run on stated
+  defaults. The owner first mentioned two GB10 servers, then: "There is no current GB10 now, just request for the
+  task for the experiment running before we move to them." The plan therefore has two phases: Phase A now on the
+  RTX 5080 (q8_0 primary, q4_K_M) and Phase B on the GB10s later (bf16 reference, q8_0, q4_K_M).
+- **No experiment code changed.** `spg.py`, `build.py`, `sketchagent_prompts.py`, `models.py`, `score.py`, `run.py`,
+  `validate.py` and `validate_all.sh` are byte-identical to 13 Nov (sha256 checked against the v2 manifest).
+- `harness/run_config.py`: new optional keys `shard` (fixed, stratified house split between servers; run.py is
+  wrapped, not edited) and `gate` (the run refuses to start unless the pilot decision file says GO under the same
+  rule; required for real-model runs on the test set). Existing configs behave as before.
+- New tools: `stats_util.py`, `pilot_decision.py` (floor rule D5), `compare_runs.py`, `analyze_study1.py`,
+  `dryrun_queue.py`. New tests: `harness/tests/test_analysis.py` (13 tests).
+- Configs: added `config/rtx5080/` (8) and `config/gb10/` (17). Removed `config/probe_ollama_g4.json` and
+  `config/pilot_feasibility_C0_TEMPLATE.json` (superseded; never run). The Study 1 template now has rule perp and a
+  gate placeholder.
+- Docs: new `handoff/08_plan_to_18Nov.md`; `07_precision_ablation.md` rewritten (two phases, analysis as
+  implemented, expected findings); START_HERE, 01, 03, 04, 05, 06, AGENTS.md and the ledger updated (P9, H25–H27,
+  E15–E20, L9 re-read, L11, T8–T9, X1, X5, X6, U2, U6, U7).
+- **Correction:** the "16% chance under perp" on the go/no-go edits (H14, quoted on 13 Nov) was one random draw.
+  Averaged over 2,000 draws per edit it is 9.5%, and it rises with the drawn object's size [H25]. The floor rule
+  therefore uses a size-matched chance baseline instead of a fixed 16%.
+- Checks after the change: 31 of 31 unit tests; `check_handoff.py` 25 of 25 and 6 of 6 plants; fingerprints exit 0
+  on the real SPG file; the template is refused; both queue dry runs pass against mock servers on the real houses.
+
+## 2026-11-13 (later) — Claude: owner's decisions applied
+
+- Recorded the owner's answers in `DECISIONS.md` (approved proposal; Qwen3-VL-8B Instruct only; precision ablation; dataset-based studies; no exclusion rule, raters or volunteers yet).
+- **Fixed the model tag.** The Ollama tags page shows that `qwen3-vl:8b` has the same digest as `8b-thinking`. `config/probe_ollama_g4.json` now uses `qwen3-vl:8b-instruct-q8_0`, and the templates ask for an explicit Instruct tag.
+- `ollama_backend.py`: `expected_digest` now also accepts the 12-character prefix shown by `ollama list`, with or without `sha256:`. A test covers the prefix form and rejects wrong or too-short digests. Experiment code is unchanged.
+- Added `handoff/07_precision_ablation.md` (design draft), `config/study1_test_C0-C3_TEMPLATE.json`, and `tools/power/` (the earlier `power_A.py` and `power_A2.py`, plus the new `power_precision.py`).
+- Updated the open decisions (`03_open_questions.md`: D2, D3, D5, D9, D11 recommendations), the ledger (P8, E4, E14, L8–L10, X5), `START_HERE.md` and the runbook.
+
+## 2026-11-13 — Claude (cloud workspace): handoff package
+
+- **No experiment code changed.** `spg.py`, `build.py`, `sketchagent_prompts.py`, `models.py`, `score.py`, `run.py`, `validate.py`, `validate_all.sh` and `README.md` are byte-identical to `steer_harness.zip` of 8 Nov (sha256 checked).
+- `harness/checks/numcheck_progress.py` was replaced by its later 8 Nov version. That version was written for the restructured Progress 1 deck v11 and takes the proposal slides as a fifth argument. The zip held the earlier version, which fails on v11 (missing slide `status`). On 13 Nov it passes 178/178 on the packaged decks and catches 11/11 planted slide faults.
+- Re-ran `harness/validate_all.sh` in a fresh copy: all 9 logs identical to 8 Nov. Copies of the logs and summaries are in `handoff/sources/rerun_2026-11-13/`.
+- Added `harness/ollama_backend.py` (opt-in Ollama backend), `harness/run_config.py` (config-file entry point) and `harness/tests/` (18 tests against a mock server and synthetic houses, with mutation controls). All pass. Not run against a real Ollama.
+- Added `tools/mock_ollama.py`, `tools/fingerprint.py` (gate G3; checked to exit 0 on a match, 1 on a data change, 2 on an image-only change), `tools/diagnose_outputs.py` (copied-example and parse diagnostics, with a control) and `tools/check_handoff.py` (re-checks the handoff's numbers).
+- Added `config/selftest_mock_oracle.json` (reproduces the oracle 97.5% on real data), `config/probe_ollama_g4.json` (exercised end to end against the mock) and `config/pilot_feasibility_C0_TEMPLATE.json` (refused until filled).
+- Added `pyproject.toml` and `uv.lock` (numpy 2.5.3, Pillow 12.3.0; Python ≥ 3.12), plus `requirements.txt`.
+- New mock-only measurement: chance and ceiling on the 50 feasibility edits (ledger H14).
+
+## 2026-11-08 — Claude: alignment with SketchAgent's chat edit (from harness/README.md)
+
+- Canvas, stroke width, JPEG encoding and top_k brought in line with SketchAgent's chat edit. The 7 Nov version drew light interior grid lines, 3 px strokes and sent PNG.
+- The API client now stops on non-transient errors. Added `--rule` and `--top-k` flags. The run config logs sampling and rule.
+- Mock results unchanged (the mocks do not read the image).
+
+## 2026-11-07 — Claude: harness built
+
+- Qualifying rule re-implemented with TOL = 0 (the original script was lost; TOL = 0 reproduces 120). Seeded split and edits; C0–C3 inputs; scorer; mock controls; planted faults.

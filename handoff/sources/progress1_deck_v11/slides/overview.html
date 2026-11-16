@@ -1,0 +1,27 @@
+<section id="overview" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1F5AA6">Summary</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">Progress 1 at a Glance</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:0px">
+<div style="display:flex;flex-direction:row;gap:40px;padding:24px 0px;border-top:2px solid #D9DEE5">
+<p style="width:300px;font-size:28px;font-weight:600;line-height:1.4;color:#1F5AA6">1 · Problem</p>
+<p style="flex:1;font-size:28px;line-height:1.4;color:#2E3A48">Asked to “add a flower left of the door”, an AI co-sketcher can draw it by the window. Does a scene graph (part names + relations) make it place edits right?</p>
+</div>
+<div style="display:flex;flex-direction:row;gap:40px;padding:24px 0px;border-top:2px solid #D9DEE5">
+<p style="width:300px;font-size:28px;font-weight:600;line-height:1.4;color:#1F5AA6">2 · Method</p>
+<p style="flex:1;font-size:28px;line-height:1.4;color:#2E3A48">Same sketch and request, four inputs: no names (C0), names (C1), names + relations (C2), shuffled names (C3). Study 1: 360 edits on 60 SPG houses.</p>
+</div>
+<div style="display:flex;flex-direction:row;gap:40px;padding:24px 0px;border-top:2px solid #D9DEE5;background:#FBEDE3">
+<p style="width:300px;font-size:28px;font-weight:600;line-height:1.4;color:#9C4512">3 · Result so far</p>
+<p style="flex:1;font-size:28px;line-height:1.4;color:#2E3A48">The offline harness works on mock models: 13 checks pass, 6 of 6 planted faults caught. It found two problems: the scoring rule passes 22.5% of random marks, and 9 of 360 edits cannot be scored cleanly. <b>No real model has been run yet.</b></p>
+</div>
+<div style="display:flex;flex-direction:row;gap:40px;padding:24px 0px;border-top:2px solid #D9DEE5;border-bottom:2px solid #D9DEE5">
+<p style="width:300px;font-size:28px;font-weight:600;line-height:1.4;color:#1F5AA6">4 · Next step</p>
+<p style="flex:1;font-size:28px;line-height:1.4;color:#2E3A48">Freeze the scoring rule and the house screen, run C0 on 50 edits with a real model (go/no-go), then Studies 1–3.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Progress 1 · I665E</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">2</p>
+<aside>The whole talk on one slide. The problem and method are unchanged from the 4 Nov proposal; what is new is a working harness and what checking it revealed. Be clear on row 3: every result so far comes from mock models, which test the measurement, not the research question. The next step is the first real-model run, the feasibility check that was planned for 4 Nov.</aside>
+</section>

@@ -1,0 +1,13 @@
+# data: licence not stated by the dataset repo; fetch it, never commit it (see data/README.md)
+data/*
+!data/README.md
+# outputs and caches (keep them on disk; never edit them by hand)
+runs/
+harness/runs/
+harness/runs_validate/
+harness/runs_mock/
+cache/
+__pycache__/
+*.pyc
+.env
+.venv/

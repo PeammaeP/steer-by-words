@@ -1,0 +1,19 @@
+{
+  "notes": "Self-test only: mock oracle on the 360 test edits under C0-C3. Expect 97.5% success in every input (Progress 1, Result 1). Mock output, not a model result.",
+  "spg": "data/SketchX-PRIS-Dataset/Perceptual Grouping/house.ndjson",
+  "spg_sha256": "32e5ef9b29590175cee6df16a089a0b0b9c2c4e1429e5bd7a5202c3a079a819a",
+  "set": "test",
+  "conds": [
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "limit": null,
+  "rule": "deck",
+  "out": "runs/selftest",
+  "backend": {
+    "type": "mock",
+    "kind": "oracle"
+  }
+}

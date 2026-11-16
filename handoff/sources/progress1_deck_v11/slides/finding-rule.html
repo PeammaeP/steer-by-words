@@ -1,0 +1,31 @@
+<section id="finding-rule" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#5D6876">1 Problem · 2 Method · <u><span style="color:#1F5AA6">3 Results</span></u> · 4 Next steps</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">Result 2: The Proposal’s Scoring Rule Is Too Lenient</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:28px;line-height:1.4">The rule checks one axis only. “Left of the door” accepts anything left of the door’s centre, <b>at any height</b>.</p>
+<table style="font-size:28px;color:#2E3A48">
+<tr style="background:#E6EEF8"><th style="width:46%;text-align:left">Success (%)</th><th style="width:27%;text-align:right">Proposal rule</th><th style="width:27%;text-align:right">Stricter rule</th></tr>
+<tr><td>Random (chance)</td><td style="text-align:right">22.5</td><td style="text-align:right">7.8</td></tr>
+<tr><td>Other part (leak)</td><td style="text-align:right">24.2</td><td style="text-align:right">2.8</td></tr>
+<tr><td>Oracle (ceiling)</td><td style="text-align:right">97.5</td><td style="text-align:right">97.5</td></tr>
+</table>
+<p style="font-size:24px;line-height:1.35;color:#5D6876">C0, 360 test edits. “Chance” = a mock drawing 3-cell marks uniformly over the sketch; per direction 18–20 of 60 succeed, inside and between 2 of 60.</p>
+</div>
+<div style="width:640px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px;background:#F6E9DF;padding:28px;border-radius:12px">
+<p style="font-size:28px;font-weight:600;color:#9C4512">Why it matters</p>
+<p style="font-size:24px;line-height:1.4">An edit drawn next to the wrong part passes one time in four, which can hide the very error names should fix (H1).</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#E6EEF8;padding:28px;border-radius:12px">
+<p style="font-size:28px;font-weight:600;color:#1F5AA6">Candidate fix</p>
+<p style="font-size:24px;line-height:1.4">Also require overlap with the anchor on the other axis. Decide before the real run; confirm with the raters.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Progress 1 · I665E · mock outputs only; m = 0, k = 1 until calibrated</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">8</p>
+<aside>This is the most useful result so far, and it came from a mock that should have failed. Under the proposal’s rule a random scribble succeeds 22.5% of the time and a correct edit next to the wrong part succeeds 24.2% of the time. With the stricter rule those fall to 7.8% and 2.8%, and the oracle stays at 97.5%, so the stricter rule loses nothing on correct edits. It also matters for the 80% stop line: the line should be read against chance. The margin m and closeness factor k are still provisional; the raters may change them, but they cannot fix a missing axis. I would like to adopt the stricter rule now, before any model output exists, so the change cannot be tuned to results.</aside>
+</section>

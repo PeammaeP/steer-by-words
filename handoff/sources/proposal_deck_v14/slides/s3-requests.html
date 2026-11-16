@@ -1,0 +1,35 @@
+<section id="s3-requests" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1F5AA6">6 · Study 3 · User study</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">Study 3: Requests in People’s Own Words</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:row;gap:72px">
+<div style="width:1000px;display:grid;grid-template-columns:220px 1fr;gap:22px 32px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Task</p>
+<p style="font-size:24px;line-height:1.4;color:#2E3A48">Each person sees 20 sketches (10 SPG houses, 10 SketchyScene scenes), each with a ghost object where something should go, and types the request they would give an AI. Online form, about 15 minutes, no app.</p>
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Participants</p>
+<p style="font-size:24px;line-height:1.4;color:#2E3A48">16 JAIST students; no drawing skill needed; anonymous typed text only.</p>
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Replay</p>
+<p style="font-size:24px;line-height:1.4;color:#2E3A48">Every request runs offline under C0–C3 with the commercial VLM: 320 requests × 4 = 1,280 calls.</p>
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Scoring</p>
+<p style="font-size:24px;line-height:1.4;color:#2E3A48">Success if the new object’s centre falls inside the ghost’s box, enlarged by the closeness factor k. Raters check a sample.</p>
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Measures</p>
+<p style="font-size:24px;line-height:1.4;color:#2E3A48">Edit success by input (primary); words per request; how often people name a part or object, use a relation, or write a request that raters judge ambiguous.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Power for edit success</p>
+<table style="font-size:24px;color:#2E3A48">
+<tr style="background:#EEF1F5"><th style="width:34%">People</th><th style="width:33%">+10 points</th><th style="width:33%">+15 points</th></tr>
+<tr><td>12</td><td>67%</td><td>96%</td></tr>
+<tr><td>16</td><td><b>82%</b></td><td>99%</td></tr>
+<tr><td>24</td><td>95%</td><td>100%</td></tr>
+</table>
+<p style="font-size:24px;line-height:1.4;color:#5D6876">Simulation: 20 requests per person, baseline 60%, person and request variation, paired t on per-person differences, α = .05.</p>
+<div style="flex:1"></div>
+<p style="font-size:28px;line-height:1.4;color:#172230;border-top:2px solid #D9DEE5;padding:24px 0px 0px 0px">16 people suffice for a 10-point gain, and the form fits the 13–18 Nov pilot window.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Final proposal · I665E</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">20</p>
+<aside>This is the user study, without an app. People see a sketch with a faint ghost object showing where something should go, and type what they would ask an AI to do. We then send each of their requests through the same four inputs offline. This tells us two things the templates cannot: whether names and relations still help with real wording, and how people naturally refer to parts and places, for example whether they name the door at all.</aside>
+</section>

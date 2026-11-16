@@ -1,0 +1,28 @@
+<section id="demo" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#5D6876">1 Problem · <u><span style="color:#1F5AA6">2 Method</span></u> · 3 Results · 4 Next steps</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">What the Model Receives: Test Edit on House #574</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:64px">
+<div style="width:600px;display:flex;flex-direction:column;gap:12px">
+<img src="/_blob/d75b7aa3f47a766f3c94c78624c6f700" alt="House #574 drawn on SketchAgent’s 50 by 50 grid canvas, the exact image sent to the model" style="width:600px;height:600px;object-fit:contain;border:1px solid #D9DEE5">
+<p style="font-size:24px;line-height:1.35;color:#5D6876">The image sent with every request (same in C0–C3).</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:6px;background:#EEF1F5;padding:20px 24px;border-radius:12px">
+<p style="font-family:'IBM Plex Mono', 'Courier New', monospace;font-size:24px;line-height:1.4;color:#172230">&lt;s2&gt;<br>&#160;&lt;points&gt;'x19y21', 'x20y16', 'x15y16', 'x14y21', 'x19y22'&lt;/points&gt;<br>&#160;&lt;t_values&gt;0.00,0.25,0.50,0.75,1.00&lt;/t_values&gt;<br>&#160;&lt;id&gt;<span style="color:#9C4512">stroke 2</span>&lt;/id&gt;<br>&lt;/s2&gt;</p>
+</div>
+<table style="font-size:24px;color:#2E3A48">
+<tr style="background:#E6EEF8"><th style="width:14%;text-align:left">Input</th><th style="width:86%;text-align:left">Only this changes</th></tr>
+<tr><td>C0</td><td>&lt;id&gt;stroke 2&lt;/id&gt;</td></tr>
+<tr><td>C1</td><td>&lt;id&gt;window&lt;/id&gt;</td></tr>
+<tr><td>C2</td><td>C1 plus &lt;relations&gt;roof above body; … window left of door&lt;/relations&gt;</td></tr>
+<tr><td>C3</td><td>&lt;id&gt;body&lt;/id&gt; (names moved to other parts)</td></tr>
+</table>
+<p style="font-size:28px;line-height:1.35;color:#172230;background:#E6EEF8;padding:16px 24px;border-radius:12px">Request: “Please add a star left of the window to the existing sketch of house.”</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Progress 1 · I665E · format and prompts from SketchAgent (MIT)</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">5</p>
+<aside>This is real harness output, not a mock-up: house #574 is in the test set, and its first edit is “a star left of the window”. The image is the exact JPEG the harness sends. The message follows SketchAgent’s chat edit: its system prompt and first sketch prompt, the existing sketch as the assistant’s earlier turn, then the image and the request. A check on 60 test edits confirms that across C0–C3 the points, image and request are byte-identical; only the id tags and the relations block differ. The C3 names are a derangement fixed per house, so every part carries another part’s name. If asked why the points differ from the proposal deck’s example: that example was sampled by hand; these are the harness’s actual points.</aside>
+</section>

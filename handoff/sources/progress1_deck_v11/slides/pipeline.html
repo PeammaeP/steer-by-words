@@ -1,0 +1,47 @@
+<section id="pipeline" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#5D6876">1 Problem · <u><span style="color:#1F5AA6">2 Method</span></u> · 3 Results · 4 Next steps</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">The Harness: From an SPG Sketch to a Scored Edit</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #D9DEE5;border-radius:12px;padding:24px">
+<p style="font-size:24px;font-weight:600;color:#1F5AA6">1 · Load and select</p>
+<p style="font-size:24px;line-height:1.35">Decode strokes and part labels; keep houses with one door and one window</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #D9DEE5;border-radius:12px;padding:24px">
+<p style="font-size:24px;font-weight:600;color:#1F5AA6">2 · Grid</p>
+<p style="font-size:24px;line-height:1.35">50 × 50 cells, y flipped; longer side spans 40 cells</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #D9DEE5;border-radius:12px;padding:24px">
+<p style="font-size:24px;font-weight:600;color:#1F5AA6">3 · Scene graph</p>
+<p style="font-size:24px;line-height:1.35">One relation per pair of parts, from their boxes</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #D9DEE5;border-radius:12px;padding:24px">
+<p style="font-size:24px;font-weight:600;color:#1F5AA6">4 · Edits</p>
+<p style="font-size:24px;line-height:1.35">Fixed seed: 360 test edits, 50 check edits</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #D9DEE5;border-radius:12px;padding:24px">
+<p style="font-size:24px;font-weight:600;color:#1F5AA6">5 · Inputs C0–C3</p>
+<p style="font-size:24px;line-height:1.35">SketchAgent’s prompts; only tags and relations differ</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #D9DEE5;border-radius:12px;padding:24px">
+<p style="font-size:24px;font-weight:600;color:#1F5AA6">6 · Model</p>
+<p style="font-size:24px;line-height:1.35">Anthropic API, pinned ID, temperature 0, top-k 1, cached; or a mock</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #D9DEE5;border-radius:12px;padding:24px">
+<p style="font-size:24px;font-weight:600;color:#1F5AA6">7 · Parse and score</p>
+<p style="font-size:24px;line-height:1.35">Success, wrong part, wrong direction or no output</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:1px solid #D9DEE5;border-radius:12px;padding:24px">
+<p style="font-size:24px;font-weight:600;color:#1F5AA6">8 · Log</p>
+<p style="font-size:24px;line-height:1.35">Every input hash, raw output and class; file hashes per run</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;border-top:2px solid #D9DEE5;padding:24px 0px 0px 0px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Same as SketchAgent’s chat edit, except three deliberate choices</p>
+<p style="font-size:24px;line-height:1.4">Same prompts, message order, canvas, 7 px strokes, JPEG, temperature 0 and top-k 1. Different, and the same in C0–C3: the image shows the original SPG lines · stroke points are simplified (Douglas–Peucker, at most 16) · one sentence asks for only the new strokes.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Progress 1 · I665E</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">6</p>
+<aside>Seven Python files: spg.py (step 1), build.py and sketchagent_prompts.py (2 to 5), models.py (6), score.py (7), run.py (8), validate.py (the checks on the next slides). The real model client is written but has not been called: there is no key in this workspace. On 8 Nov a second check against SketchAgent’s code found that the harness’s canvas differed (interior grid lines, 3 px strokes, PNG) and that top-k 1 was missing; these now match. No number in this deck changed, because the mock models do not read the image. The three remaining differences are deliberate and are the same in all four inputs, so they cannot explain a difference between inputs; they may still change the absolute level of C0 compared with SketchAgent’s own runs.</aside>
+</section>

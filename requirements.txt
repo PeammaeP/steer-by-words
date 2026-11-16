@@ -1,0 +1,7 @@
+# Versions used for the reference run in the Claude cloud workspace (13 Nov 2026), Python 3.13.16.
+# Exact pins make tools/fingerprint.py match byte for byte.
+# numpy 2.5.3 needs Python >= 3.12 (uv resolver, 13 Nov 2026).
+# Preferred install: `uv sync --locked` (pyproject.toml + uv.lock are committed).
+# If you must use another Python, relax the pins and record the versions the run used.
+numpy==2.5.3
+Pillow==12.3.0

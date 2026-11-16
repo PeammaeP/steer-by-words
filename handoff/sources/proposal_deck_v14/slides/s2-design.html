@@ -1,0 +1,56 @@
+<section id="s2-design" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1F5AA6">6 · Study 2</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">Study 2: Scene Graphs on SketchyScene</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:24px">
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;background:#EEF1F5;border-radius:16px;padding:20px 24px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1F5AA6">7,264</p>
+<p style="font-size:24px;line-height:1.3;color:#2E3A48">scene templates, 45 categories, exact object masks [20]</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;background:#EEF1F5;border-radius:16px;padding:20px 24px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1F5AA6">100</p>
+<p style="font-size:24px;line-height:1.3;color:#2E3A48">test scenes with 4–12 objects (selection rule)</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;background:#EEF1F5;border-radius:16px;padding:20px 24px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1F5AA6">400</p>
+<p style="font-size:24px;line-height:1.3;color:#2E3A48">edits: 200 unique and 200 repeated anchors</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;background:#EEF1F5;border-radius:16px;padding:20px 24px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1;color:#1F5AA6">1,600</p>
+<p style="font-size:24px;line-height:1.3;color:#2E3A48">model calls per model (400 × 4)</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:row;gap:56px">
+<div style="width:860px;display:flex;flex-direction:column;gap:14px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Scene graph and edits</p>
+<ul style="font-size:24px;line-height:1.45;color:#2E3A48">
+<li>Nodes: every labelled object, named by its category; boxes from the masks</li>
+<li>Edges: left of, right of, above, below, inside, from the boxes, as in [7]</li>
+<li>Unique anchor: “Add a bird above the house.” (one house in the scene)</li>
+<li>Repeated anchor: “Add a bird above the tree left of the house.” (two trees)</li>
+<li>Inputs C0–C3 as in Study 1, but objects are boxes, not strokes, because the scenes are raster images</li>
+<li>Added object: one of five, never a category already in the scene</li>
+</ul>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">A scene graph: objects and relations [22]</p>
+<div style="position:relative;width:700px;height:200px">
+<p style="position:absolute;left:280px;top:0px;width:140px;height:44px;line-height:40px;font-size:24px;text-align:center;color:#1F5AA6;background:#E6EEF8;border:2px solid #1F5AA6;border-radius:22px">sun</p>
+<p style="position:absolute;left:280px;top:128px;width:140px;height:44px;line-height:40px;font-size:24px;text-align:center;color:#1F5AA6;background:#E6EEF8;border:2px solid #1F5AA6;border-radius:22px">house</p>
+<p style="position:absolute;left:0px;top:128px;width:140px;height:44px;line-height:40px;font-size:24px;font-weight:600;text-align:center;color:#9C4512;background:#FBEDE3;border:2px solid #C2571A;border-radius:22px">tree 1</p>
+<p style="position:absolute;left:560px;top:128px;width:140px;height:44px;line-height:40px;font-size:24px;text-align:center;color:#1F5AA6;background:#E6EEF8;border:2px solid #1F5AA6;border-radius:22px">tree 2</p>
+<x-connector x1="140" y1="150" x2="280" y2="150" style="color:#C2571A;border-width:3px"></x-connector>
+<x-connector x1="560" y1="150" x2="420" y2="150" style="color:#5D6876;border-width:3px"></x-connector>
+<x-connector x1="350" y1="44" x2="350" y2="128" style="color:#5D6876;border-width:3px"></x-connector>
+<p style="position:absolute;left:150px;top:92px;width:120px;font-size:24px;font-style:italic;line-height:1.3;text-align:center;color:#9C4512">left of</p>
+<p style="position:absolute;left:430px;top:92px;width:120px;font-size:24px;font-style:italic;line-height:1.3;text-align:center;color:#5D6876">right of</p>
+<p style="position:absolute;left:364px;top:66px;width:100px;font-size:24px;font-style:italic;line-height:1.3;color:#5D6876">above</p>
+</div>
+<p style="font-size:24px;line-height:1.4;color:#5D6876">Schematic, not a dataset image. Only the relation says which tree “the tree left of the house” means.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Final proposal · I665E</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">18</p>
+<aside>Study 2 follows the professor's suggestion: instead of building an app where people draw the graph, we take the graph from a dataset. SketchyScene gives an exact mask for every object, so each object becomes a node named by its category, and the relations between their boxes become edges, the same kind of rule Johnson et al. used to build scene graphs for COCO. The new part is the repeated anchor: when a scene has two trees, the name "tree" is not enough, and only a relation such as "left of the house" picks out the right one. That is where we expect the scene graph to matter most.</aside>
+</section>

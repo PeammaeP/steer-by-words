@@ -1,0 +1,8 @@
+clean rule=deck exit=0
+clean rule=perp exit=0
+plant=flip_left exit=1 failed: FAIL oracle success >= 95% in every input  ;FAIL opposite -> 0% success, 100% wrong_direction  ;FAIL name_follower: C1, C2 >= 95%  ;FAIL other_part: wrong_part is the largest class  ;
+plant=no_yflip exit=1 failed: FAIL roof above body in >= 90% of houses  ;
+plant=c3_identity exit=1 failed: FAIL inputs differ only in tags / relations block (60 edits)  ;FAIL name_follower: C0 and C3 at least 40 points below C1  ;FAIL name_follower: C3 wrong_part above C0 wrong_part  ;
+plant=c0_leak exit=1 failed: FAIL inputs differ only in tags / relations block (60 edits)  ;FAIL name_follower: C0 and C3 at least 40 points below C1  ;
+plant=c3_moves_points exit=1 failed: FAIL inputs differ only in tags / relations block (60 edits)  ;
+plant=classify_any_part exit=1 failed: FAIL name_follower: C0 and C3 at least 40 points below C1  ;FAIL name_follower: C3 wrong_part above C0 wrong_part  ;FAIL random: success <= 35% (chance floor)  ;FAIL other_part: wrong_part is the largest class  ;

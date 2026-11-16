@@ -1,0 +1,30 @@
+{
+  "notes": "Phase A (RTX 5080 16 GB, WSL2; before the GB10 servers arrive). G4 determinism, q4_K_M: the first 10 feasibility edits under C0 and C2, cache off. Run it twice and compare the two runs with tools/compare_runs.py (exit 0 = identical). NOT a result.",
+  "spg": "data/SketchX-PRIS-Dataset/Perceptual Grouping/house.ndjson",
+  "spg_sha256": "32e5ef9b29590175cee6df16a089a0b0b9c2c4e1429e5bd7a5202c3a079a819a",
+  "set": "feasibility",
+  "conds": [
+    "C0",
+    "C2"
+  ],
+  "limit": 10,
+  "rule": "perp",
+  "out": "runs/rtx5080/determinism/q4_K_M",
+  "backend": {
+    "type": "ollama",
+    "model": "qwen3-vl:8b-instruct-q4_K_M",
+    "host": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "num_predict": 3000,
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": null,
+    "seed": 20261104,
+    "extra_options": {},
+    "think": null,
+    "keep_alive": "30m",
+    "cache": false,
+    "expected_digest": "70e58e37beb1",
+    "max_prompt_frac": 0.9
+  }
+}

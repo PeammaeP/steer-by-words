@@ -1,0 +1,33 @@
+<section id="problem" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#5D6876"><u><span style="color:#1F5AA6">1 Problem</span></u> · 2 Method · 3 Results · 4 Next steps</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">The Problem: An AI Can Put an Edit by the Wrong Part</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:64px">
+<div style="width:520px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;line-height:1.3;color:#172230">Request: “add a flower left of the door”</p>
+<div style="width:520px;height:520px;position:relative;background:#EEF1F5;border-radius:16px">
+<img src="/_blob/de77ccaa915d29919200546bcd153df1" alt="Freehand house sketch from the SPG dataset" style="position:absolute;left:20px;top:20px;width:480px;height:480px;object-fit:contain">
+<img src="/_blob/78096b565fd39c8f34772e46315cdc51" alt="Flower drawn left of the window instead of left of the door" style="position:absolute;left:88px;top:304px;width:56px;height:56px;object-fit:contain">
+<div style="position:absolute;left:218px;top:376px;width:56px;height:56px;border:3px dashed #1F5AA6;border-radius:8px"></div>
+<p style="position:absolute;left:52px;top:262px;width:140px;font-size:24px;font-weight:600;line-height:1.3;text-align:center;color:#9C4512;background:#EEF1F5;padding:0px 6px">AI result</p>
+<p style="position:absolute;left:150px;top:436px;width:130px;font-size:24px;font-weight:600;line-height:1.3;text-align:center;color:#1F5AA6;background:#EEF1F5;padding:0px 6px">intended</p>
+</div>
+<p style="font-size:24px;line-height:1.35;color:#5D6876">Illustration, not model output.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<p style="font-size:28px;line-height:1.4;color:#172230"><b>Question:</b> does a scene graph sent with the request (part names as nodes, relations as edges) make the AI place edits where the user meant, most of all when a name is ambiguous?</p>
+<table style="font-size:24px;color:#2E3A48">
+<tr style="background:#E6EEF8"><th style="width:26%;text-align:left">Question</th><th style="width:74%;text-align:left">Hypothesis</th></tr>
+<tr><td><b>RQ1</b> Grounding</td><td>H1: names raise edit success, mainly through fewer wrong-part errors</td></tr>
+<tr><td><b>RQ2</b> Relations</td><td>H2: relations add value where edits need them</td></tr>
+<tr><td><b>RQ3</b> Ambiguity</td><td>H3: relations help more when a name fits two objects</td></tr>
+<tr><td><b>RQ4</b> Real requests</td><td>H4: the effects hold for requests people write</td></tr>
+</table>
+<p style="font-size:24px;line-height:1.4;color:#172230;background:#E6EEF8;padding:16px 24px;border-radius:12px"><b>Latest update (4 Nov feedback):</b> no app. Graphs come from datasets (SPG houses, SketchyScene scenes); people only type requests in an online form.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Progress 1 · I665E</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">3</p>
+<aside>The problem from the proposal: when the AI puts an edit by the wrong part, the user has to undo and rephrase. The research questions are unchanged from the 4 Nov proposal. Every hypothesis can fail, and a null result is a finding. A further check, shuffled names, tests whether the model uses the names at all. The latest update is the professor’s 4 Nov feedback: no app; datasets supply the scene graphs. Today’s progress concerns Study 1, which answers RQ1 and RQ2 on SPG houses.</aside>
+</section>

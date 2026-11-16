@@ -1,0 +1,14 @@
+PASS qualifying houses = 120 (deck count)  | 120
+PASS split 50 / 60 / 10  | [50, 60, 10]
+PASS 360 test edits, 30 door / 30 window houses  | 360, {'window': 30, 'door': 30}
+PASS roof above body in >= 90% of houses  | 114/120
+PASS inputs differ only in tags / relations block (60 edits)  | 0 edits differ elsewhere
+FAIL oracle success >= 95% in every input  | {'C0': 0.642, 'C1': 0.642, 'C2': 0.642, 'C3': 0.642}
+PASS garbage -> 100% no_output  | {'success': 0.0, 'wrong_part': 0.0, 'wrong_direction': 0.0, 'no_output': 1.0}
+FAIL opposite -> 0% success, 100% wrong_direction  | {'success': 0.041666666666666664, 'wrong_part': 0.2916666666666667, 'wrong_direction': 0.6666666666666666, 'no_output': 0.0}
+FAIL name_follower: C1, C2 >= 95%  | {'C0': 0.242, 'C1': 0.653, 'C2': 0.653, 'C3': 0.211}
+PASS name_follower: C0 and C3 at least 40 points below C1  | {'C0': 0.242, 'C1': 0.653, 'C2': 0.653, 'C3': 0.211}
+PASS name_follower: C3 wrong_part above C0 wrong_part  | (0.422, 0.414)
+PASS random: success <= 35% (chance floor)  | 0.244
+FAIL other_part: wrong_part is the largest class  | {'success': 0.269, 'wrong_part': 0.358, 'wrong_direction': 0.372, 'no_output': 0.0}
+FAILED: 9/13 checks pass (rule=deck, plant=flip_left)

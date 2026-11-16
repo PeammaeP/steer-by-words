@@ -1,0 +1,42 @@
+<section id="s2-analysis" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#1F5AA6">6 · Study 2</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">Study 2: Analysis Plan and Power</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:row;gap:56px">
+<div style="width:700px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Primary tests</p>
+<p style="font-size:24px;line-height:1.4;color:#2E3A48">Exact McNemar on paired edits, as in Study 1: H1 (C1 vs C0) and H2 (C2 vs C1), with Holm correction across the two.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Ambiguity (RQ3)</p>
+<p style="font-size:24px;line-height:1.4;color:#2E3A48">Is the gain from relations larger for repeated anchors? Welch t on per-edit differences, plus a logistic mixed model with input × anchor type and a random intercept per scene.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Scoring and raters</p>
+<p style="font-size:24px;line-height:1.4;color:#2E3A48">The Study 1 rule, using the anchor object’s box. Failures: wrong object, wrong direction, no output. Two raters check 160 outputs (40 per input).</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Go/no-go</p>
+<p style="font-size:24px;line-height:1.4;color:#2E3A48">C0 runs first on 50 other scene edits. At 80% or more, Study 2 moves to scenes with more objects.</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Power (planning calculation)</p>
+<table style="font-size:24px;color:#2E3A48">
+<tr style="background:#EEF1F5"><th style="width:40%">Test</th><th style="width:14%">Edits</th><th style="width:18%">Gain</th><th style="width:10%">α</th><th style="width:18%">Power</th></tr>
+<tr><td>C1 vs C0; C2 vs C1</td><td>400</td><td>+10 points</td><td>.025</td><td><b>81–96%</b></td></tr>
+<tr><td>C1 vs C0; C2 vs C1</td><td>400</td><td>+8 points</td><td>.025</td><td>59–82%</td></tr>
+<tr><td>C2 vs C1, repeated only</td><td>200</td><td>+15 points</td><td>.05</td><td>91–97%</td></tr>
+<tr><td>Gap, repeated vs unique</td><td>2 × 200</td><td>15 points</td><td>.05</td><td>67–79%</td></tr>
+<tr><td>Gap, repeated vs unique</td><td>2 × 200</td><td>20 points</td><td>.05</td><td>90–96%</td></tr>
+</table>
+<p style="font-size:24px;line-height:1.4;color:#5D6876">Rows 1–3: exact McNemar; rows 4–5: simulated Welch t. Ranges assume 25–40% (rows 1–2) or 30–40% of edits flip between inputs.</p>
+<div style="flex:1"></div>
+<p style="font-size:28px;line-height:1.4;color:#172230;border-top:2px solid #D9DEE5;padding:24px 0px 0px 0px">400 edits detect a 10-point gain; the ambiguity effect needs a gap near 20 points.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Final proposal · I665E</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">19</p>
+</section>

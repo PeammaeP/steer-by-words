@@ -1,0 +1,20 @@
+<section id="controls" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#5D6876">1 Problem · 2 Method · <u><span style="color:#1F5AA6">3 Results</span></u> · 4 Next steps</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">Result 1: The Harness Passes Every Mock-Model Check</h2>
+</div>
+<table style="font-size:26px;color:#2E3A48;width:1664px">
+<tr style="background:#E6EEF8"><th style="width:20%;text-align:left">Mock model</th><th style="width:40%;text-align:left">What it does</th><th style="width:10%;text-align:right">C0</th><th style="width:10%;text-align:right">C1</th><th style="width:10%;text-align:right">C2</th><th style="width:10%;text-align:right">C3</th></tr>
+<tr><td>Oracle</td><td>Draws at the true target (cheats)</td><td style="text-align:right">97.5</td><td style="text-align:right">97.5</td><td style="text-align:right">97.5</td><td style="text-align:right">97.5</td></tr>
+<tr style="background:#F6E9DF"><td>Name follower</td><td>Reads the &lt;id&gt; names in the prompt</td><td style="text-align:right">27.8</td><td style="text-align:right">98.3</td><td style="text-align:right">98.3</td><td style="text-align:right">27.8</td></tr>
+<tr><td>Random</td><td>Draws anywhere on the sketch</td><td style="text-align:right">22.5</td><td style="text-align:right">25.6</td><td style="text-align:right">23.6</td><td style="text-align:right">25.3</td></tr>
+<tr><td>Other part</td><td>Right relation, wrong part</td><td style="text-align:right">24.2</td><td style="text-align:right">24.2</td><td style="text-align:right">24.2</td><td style="text-align:right">24.2</td></tr>
+<tr><td>Opposite</td><td>Far side of the sketch</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr>
+<tr><td>Garbage</td><td>No strokes in the answer</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr>
+</table>
+<p style="font-size:24px;line-height:1.35;color:#5D6876">Success (%) on the 360 test edits under the proposal’s scoring rule. Opposite: 100% wrong direction. Garbage: 100% no output. Breaking the harness on purpose makes the checks fail: 6 of 6 planted faults caught (backup).</p>
+<p style="font-size:28px;line-height:1.4;color:#172230;border-top:2px solid #D9DEE5;padding:24px 0px 0px 0px">A model that uses names gains 70.6 points from C1; with shuffled names (C3) it drops back to its C0 level. So the names reach the model in C1 and C2, and C3 really moves them.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Progress 1 · I665E · mock outputs only: these are not model results</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">7</p>
+<aside>These numbers are about the harness, not about any AI model. Each mock has an expected result; the validation script fails if it is not met. The name follower is the key control: if C0 leaked names, or C3 failed to move them, its C0 or C3 score would rise to the C1 level and the check would fail. Two rows are surprising, though: random and other-part succeed about a quarter of the time. That is the next slide.</aside>
+</section>

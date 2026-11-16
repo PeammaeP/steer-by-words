@@ -1,0 +1,64 @@
+{
+ "data": {
+  "spg_sha256": "32e5ef9b29590175cee6df16a089a0b0b9c2c4e1429e5bd7a5202c3a079a819a",
+  "n_sketches": 800,
+  "n_four_parts": 209,
+  "n_qualifying": 120,
+  "qualifying_sha16": "682423c6d05e1c0e",
+  "split_sha16": "ed9c6e119448e9e6",
+  "edits_sha16": "36a0679daf0cf553",
+  "sensitivity": {
+   "0.0": 120,
+   "0.01": 127,
+   "0.02": 129,
+   "0.05": 146,
+   "0.1": 177
+  },
+  "roof_above_body": 114,
+  "demo_edit": {
+   "set": "test",
+   "house": 574,
+   "relation": "left of",
+   "anchor": "window",
+   "object": "star",
+   "edit_id": "t0270-h574",
+   "request": "a star left of the window"
+  }
+ },
+ "text": {
+  "C0": {
+   "sketch_xml": "f94170c737fd2937",
+   "request_text": "778a36cb6bf54fe6"
+  },
+  "C1": {
+   "sketch_xml": "f254eceaa1e4098e",
+   "request_text": "52c04e2eaf8c53e0"
+  },
+  "C2": {
+   "sketch_xml": "a8519906dcd76f0d",
+   "request_text": "a88317a8006d193b"
+  },
+  "C3": {
+   "sketch_xml": "08f71525403ec753",
+   "request_text": "a21d6e45e31edf0e"
+  }
+ },
+ "image": {
+  "render_574_jpeg_sha16": "30291518a1717334",
+  "render_574_jpeg_bytes": 34038,
+  "grid_png_sha16": "b43ca9abdc739113",
+  "input_hash": {
+   "C0": "8a05e1c28cca607b",
+   "C1": "3ae0f1b37ab99463",
+   "C2": "b0899559e1909e21",
+   "C3": "d2e5b9784455fa2c"
+  }
+ },
+ "env": {
+  "python": "3.13.16",
+  "numpy": "2.5.3",
+  "Pillow": "12.3.0",
+  "arial_ttf_found": false,
+  "platform": "Linux-6.18.44-fc-v445-x86_64-with-glibc2.39"
+ }
+}

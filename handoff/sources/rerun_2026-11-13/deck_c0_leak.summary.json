@@ -1,0 +1,229 @@
+{
+ "rule": "deck",
+ "plant": "c0_leak",
+ "checks": [
+  [
+   "qualifying houses = 120 (deck count)",
+   true,
+   "120"
+  ],
+  [
+   "split 50 / 60 / 10",
+   true,
+   "[50, 60, 10]"
+  ],
+  [
+   "360 test edits, 30 door / 30 window houses",
+   true,
+   "360, {'window': 30, 'door': 30}"
+  ],
+  [
+   "roof above body in >= 90% of houses",
+   true,
+   "114/120"
+  ],
+  [
+   "inputs differ only in tags / relations block (60 edits)",
+   false,
+   "60 edits differ elsewhere"
+  ],
+  [
+   "oracle success >= 95% in every input",
+   true,
+   "{'C0': 0.975, 'C1': 0.975, 'C2': 0.975, 'C3': 0.975}"
+  ],
+  [
+   "garbage -> 100% no_output",
+   true,
+   "{'success': 0.0, 'wrong_part': 0.0, 'wrong_direction': 0.0, 'no_output': 1.0}"
+  ],
+  [
+   "opposite -> 0% success, 100% wrong_direction",
+   true,
+   "{'success': 0.0, 'wrong_part': 0.0, 'wrong_direction': 1.0, 'no_output': 0.0}"
+  ],
+  [
+   "name_follower: C1, C2 >= 95%",
+   true,
+   "{'C0': 0.983, 'C1': 0.983, 'C2': 0.983, 'C3': 0.278}"
+  ],
+  [
+   "name_follower: C0 and C3 at least 40 points below C1",
+   false,
+   "{'C0': 0.983, 'C1': 0.983, 'C2': 0.983, 'C3': 0.278}"
+  ],
+  [
+   "name_follower: C3 wrong_part above C0 wrong_part",
+   true,
+   "(0.644, 0.011)"
+  ],
+  [
+   "random: success <= 35% (chance floor)",
+   true,
+   "0.225"
+  ],
+  [
+   "other_part: wrong_part is the largest class",
+   true,
+   "{'success': 0.242, 'wrong_part': 0.586, 'wrong_direction': 0.172, 'no_output': 0.0}"
+  ]
+ ],
+ "rates": {
+  "oracle": {
+   "C0": {
+    "success": 0.975,
+    "wrong_part": 0.016666666666666666,
+    "wrong_direction": 0.008333333333333333,
+    "no_output": 0.0
+   },
+   "C1": {
+    "success": 0.975,
+    "wrong_part": 0.016666666666666666,
+    "wrong_direction": 0.008333333333333333,
+    "no_output": 0.0
+   },
+   "C2": {
+    "success": 0.975,
+    "wrong_part": 0.016666666666666666,
+    "wrong_direction": 0.008333333333333333,
+    "no_output": 0.0
+   },
+   "C3": {
+    "success": 0.975,
+    "wrong_part": 0.016666666666666666,
+    "wrong_direction": 0.008333333333333333,
+    "no_output": 0.0
+   }
+  },
+  "name_follower": {
+   "C0": {
+    "success": 0.9833333333333333,
+    "wrong_part": 0.011111111111111112,
+    "wrong_direction": 0.005555555555555556,
+    "no_output": 0.0
+   },
+   "C1": {
+    "success": 0.9833333333333333,
+    "wrong_part": 0.011111111111111112,
+    "wrong_direction": 0.005555555555555556,
+    "no_output": 0.0
+   },
+   "C2": {
+    "success": 0.9833333333333333,
+    "wrong_part": 0.011111111111111112,
+    "wrong_direction": 0.005555555555555556,
+    "no_output": 0.0
+   },
+   "C3": {
+    "success": 0.2777777777777778,
+    "wrong_part": 0.6444444444444445,
+    "wrong_direction": 0.07777777777777778,
+    "no_output": 0.0
+   }
+  },
+  "random": {
+   "C0": {
+    "success": 0.225,
+    "wrong_part": 0.4361111111111111,
+    "wrong_direction": 0.3388888888888889,
+    "no_output": 0.0
+   },
+   "C1": {
+    "success": 0.25555555555555554,
+    "wrong_part": 0.4027777777777778,
+    "wrong_direction": 0.3416666666666667,
+    "no_output": 0.0
+   },
+   "C2": {
+    "success": 0.2361111111111111,
+    "wrong_part": 0.43333333333333335,
+    "wrong_direction": 0.33055555555555555,
+    "no_output": 0.0
+   },
+   "C3": {
+    "success": 0.25277777777777777,
+    "wrong_part": 0.44166666666666665,
+    "wrong_direction": 0.3055555555555556,
+    "no_output": 0.0
+   }
+  },
+  "opposite": {
+   "C0": {
+    "success": 0.0,
+    "wrong_part": 0.0,
+    "wrong_direction": 1.0,
+    "no_output": 0.0
+   },
+   "C1": {
+    "success": 0.0,
+    "wrong_part": 0.0,
+    "wrong_direction": 1.0,
+    "no_output": 0.0
+   },
+   "C2": {
+    "success": 0.0,
+    "wrong_part": 0.0,
+    "wrong_direction": 1.0,
+    "no_output": 0.0
+   },
+   "C3": {
+    "success": 0.0,
+    "wrong_part": 0.0,
+    "wrong_direction": 1.0,
+    "no_output": 0.0
+   }
+  },
+  "other_part": {
+   "C0": {
+    "success": 0.24166666666666667,
+    "wrong_part": 0.5861111111111111,
+    "wrong_direction": 0.17222222222222222,
+    "no_output": 0.0
+   },
+   "C1": {
+    "success": 0.24166666666666667,
+    "wrong_part": 0.5861111111111111,
+    "wrong_direction": 0.17222222222222222,
+    "no_output": 0.0
+   },
+   "C2": {
+    "success": 0.24166666666666667,
+    "wrong_part": 0.5861111111111111,
+    "wrong_direction": 0.17222222222222222,
+    "no_output": 0.0
+   },
+   "C3": {
+    "success": 0.24166666666666667,
+    "wrong_part": 0.5861111111111111,
+    "wrong_direction": 0.17222222222222222,
+    "no_output": 0.0
+   }
+  },
+  "garbage": {
+   "C0": {
+    "success": 0.0,
+    "wrong_part": 0.0,
+    "wrong_direction": 0.0,
+    "no_output": 1.0
+   },
+   "C1": {
+    "success": 0.0,
+    "wrong_part": 0.0,
+    "wrong_direction": 0.0,
+    "no_output": 1.0
+   },
+   "C2": {
+    "success": 0.0,
+    "wrong_part": 0.0,
+    "wrong_direction": 0.0,
+    "no_output": 1.0
+   },
+   "C3": {
+    "success": 0.0,
+    "wrong_part": 0.0,
+    "wrong_direction": 0.0,
+    "no_output": 1.0
+   }
+  }
+ }
+}

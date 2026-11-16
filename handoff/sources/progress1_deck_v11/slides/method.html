@@ -1,0 +1,32 @@
+<section id="method" style="background:#FAFAF7;color:#2E3A48;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#5D6876">1 Problem · <u><span style="color:#1F5AA6">2 Method</span></u> · 3 Results · 4 Next steps</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.15;color:#172230">Method: Same Sketch, Same Request, Four Inputs</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:56px">
+<div style="width:880px;display:flex;flex-direction:column;gap:14px">
+<p style="font-size:28px;font-weight:600;line-height:1.3;color:#172230">Inputs (only the tags differ)</p>
+<table style="font-size:24px;color:#2E3A48">
+<tr style="background:#E6EEF8"><th style="width:30%;text-align:left">Input</th><th style="width:50%;text-align:left">What the AI receives</th><th style="width:20%;text-align:left">Tests</th></tr>
+<tr><td><b>C0</b> Baseline</td><td>Grid image + strokes as grid points, neutral tags (“stroke 1”)</td><td>Today’s input</td></tr>
+<tr><td><b>C1</b> Part names</td><td>C0 + each stroke tagged with its part name</td><td>H1</td></tr>
+<tr><td><b>C2</b> Names + relations</td><td>C1 + a list of relations between named parts</td><td>H2</td></tr>
+<tr><td><b>C3</b> Shuffled names</td><td>C1 with the names moved to other parts</td><td>Names used?</td></tr>
+</table>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:120px 1fr;gap:20px 24px">
+<p style="font-size:24px;font-weight:600;line-height:1.4;color:#1F5AA6">Data</p>
+<p style="font-size:24px;line-height:1.4">120 SPG houses with one door and one window: 50 for the feasibility check, 60 test, 10 spare</p>
+<p style="font-size:24px;font-weight:600;line-height:1.4;color:#1F5AA6">Edits</p>
+<p style="font-size:24px;line-height:1.4">6 per test house, 360 in all: left of, right of, above, below or inside the door or window, plus “between the door and the window”</p>
+<p style="font-size:24px;font-weight:600;line-height:1.4;color:#1F5AA6">Score</p>
+<p style="font-size:24px;line-height:1.4">Success if the added strokes’ box lies past the anchor’s centre and close to it; else wrong part, wrong direction or no output</p>
+<p style="font-size:24px;font-weight:600;line-height:1.4;color:#1F5AA6">Test</p>
+<p style="font-size:24px;line-height:1.4">Paired exact McNemar: C1 vs C0 (H1), C2 vs C1 (H2), Holm-corrected; C1 vs C3 checks the names are used</p>
+</div>
+</div>
+<p style="font-size:28px;line-height:1.4;color:#172230;border-top:2px solid #D9DEE5;padding:24px 0px 0px 0px">Each edit is run under all four inputs, so a difference in success comes from the names or relations, not from the sketch or the request.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#5D6876">Steer by Words · Progress 1 · I665E · design as in the 4 Nov proposal (Study 1)</p>
+<p style="position:absolute;right:128px;bottom:64px;width:120px;font-size:24px;color:#5D6876;text-align:right">4</p>
+<aside>This is Study 1 as proposed on 4 Nov; nothing in the design has changed. The four inputs change one thing at a time: names (C1 vs C0), relations (C2 vs C1), and whether the names are used at all (C1 vs C3, the manipulation check). The scoring rule’s margin and closeness factor are set later with two raters; Result 2 shows why the rule itself needs one more condition. Studies 2 and 3 use the same four inputs on SketchyScene scenes and on people’s own requests; they are on the next-experiments slide. Two limits to state if asked: API models can vary even at temperature 0, so results are reported as paired differences with confidence intervals; and C2 also makes the prompt longer, so a C2 gain mixes relation content with extra text. The design has no shuffled-relations control that would separate the two.</aside>
+</section>
