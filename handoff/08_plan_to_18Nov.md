@@ -81,16 +81,20 @@ Commands are in `04_migration_runbook.md`. One precision at a time; no agent ses
 | G0–G3 setup | runbook | 0 | hours of setup | as in START_HERE §4 |
 | Dry run | `tools/dryrun_queue.py config/rtx5080 <tmp>` | mock | < 1 min | every step PASS |
 | G4 probes | `00_probe_q8_0`, `00_probe_q4_K_M` | 4 | minutes | digest matches; `ollama ps` 100% GPU; thinking_chars 0; done_reason recorded |
-| G4 determinism | `01_determinism_*`, each run **twice** | 80 | ~15 min | `compare_runs.py` exit 0; exit 2 → record the flip count as a noise floor and continue |
-| Pilot (gate) | `02_pilot_q8_0` → `pilot_decision.py` | 100 | ~20 min | the decision file is written; GO lets Study 1 start |
-| Pilot (descriptive) | `03_pilot_q4_K_M` | 100 | ~15 min | none (descriptive) |
-| Study 1, confirmatory | `04_study1_q8_0` | 1,440 | 5.1 h (2.8–7.4) | 1,440 rows; no truncation stop |
-| Study 1, ablation | `05_study1_q4_K_M` | 1,440 | 3.6 h (2.1–5.1) | 1,440 rows |
+| G4 determinism | `01_determinism_*`, each run **twice** | 80 | 30.6 min (measured, G4, GB10: q8_0 18.9 + q4_K_M 11.7; plan was ~15 min) | `compare_runs.py` exit 0; exit 2 → record the flip count as a noise floor and continue |
+| Pilot (gate) | `02_pilot_q8_0` → `pilot_decision.py` | 100 | ~47 min (measured, G4: 100 × 28.2 s mean/call, q8_0 on GB10; plan was ~20 min) | the decision file is written; GO lets Study 1 start |
+| Pilot (descriptive) | `03_pilot_q4_K_M` | 100 | ~28 min (measured, G4: 100 × 17.0 s mean/call, q4_K_M on GB10; plan was ~15 min) | none (descriptive) |
+| Study 1, confirmatory | `04_study1_q8_0` | 1,440 | ~11.3 h (measured, G4: 1,440 × 28.2 s mean/call on GB10, shared with vLLM; plan was 5.1 h on the RTX 5080) | 1,440 rows; no truncation stop |
+| Study 1, ablation | `05_study1_q4_K_M` | 1,440 | ~6.8 h (measured, G4: 1,440 × 17.0 s mean/call on GB10; plan was 3.6 h) | 1,440 rows |
 | Analysis | `analyze_study1.py --primary q8_0` | 0 | ~1 min | analysis.json and analysis.md written |
 
 If q8_0 at num_ctx 16384 is not 100% on the GPU at G4, make new configs with num_ctx 12288 for **every**
 precision and phase before the pilot (prompt ≈ 4–5k tokens plus at most 3,000 output tokens), and record why
 in `DECISIONS.md`. If it still spills, stop and ask the owner.
+
+Note (16 Nov): the owner moved Phase A to the GB10 host `spark-9752` (`DECISIONS.md`, 2026-11-16). The
+"measured, G4" times above are per-call means from the G4 determinism runs (C0 and C2 feasibility edits, 40 calls
+per precision) times the call count; C1/C3 inputs and test edits may differ.
 
 ## 5. Day plan to 18 Nov (JST)
 

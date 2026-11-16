@@ -2,6 +2,23 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-16 (later) — Claude (OpenResearch agent): Phase A on the GB10, G0–G4
+
+- **Owner decision** (16 Nov): run on the GB10, in parallel with the work already on it, without stopping it.
+  Recorded in `DECISIONS.md`. Configs `config/rtx5080/` used unedited; outputs stay under `runs/rtx5080/`.
+- **G0:** Ollama 0.40.16 (arm64 release, checksum verified) installed without sudo in `~/.local/opt/ollama-0.40.16`.
+  It runs as a user process (tmux `sbw-ollama`) with `NUM_PARALLEL=1`, `MAX_LOADED_MODELS=1` and a private model
+  store. Both Instruct tags pulled; the digests match the pinned values; `vision` is present and `thinking` absent;
+  the templates are identical.
+- **G1–G3:** `uv sync --locked`, `validate_all.sh` (both clean runs 0, all 6 plants 1, logs unchanged),
+  `fingerprint.py` exit 0, 31 unit tests OK, dry run all PASS.
+- **G4:** probes and determinism passed every stop condition: 100% GPU, thinking_chars 0, digests matched.
+  `compare_runs` exit 2 for both precisions; the counts are recorded as the noise floor. The planning times in
+  `08_plan_to_18Nov.md` §4 were replaced by measured ones.
+- **Queue launched** (tmux `sbw-queue`, `~/sbw-ollama/queue_phaseA.sh`): pilot q8_0 → `pilot_decision.py` → pilot
+  q4_K_M → Study 1 q8_0 → Study 1 q4_K_M. Study 1 starts only on GO; `run_config.py` also refuses without GO.
+- No harness, config, prompt, rule or threshold changed.
+
 ## 2026-11-16 — Claude (OpenResearch agent): Phase A attempt stopped at G0
 
 - **Step 1 (dataset), 12:40 JST:** cloned SPG into `data/SketchX-PRIS-Dataset`, checked out `19f3fe7e…`;
