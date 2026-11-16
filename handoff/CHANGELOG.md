@@ -19,6 +19,9 @@ Add an entry for every change to code, configs or decisions: date, who, what, wh
   q4_K_M → Study 1 q8_0 → Study 1 q4_K_M. Study 1 starts only on GO; `run_config.py` also refuses without GO.
 - **G6 (14:48 JST): pilot decision GO** (F1, F2, F3 pass; F3 through C1 only; no ceiling). Pilot q4_K_M started
   05:48 UTC; Study 1 follows automatically.
+- **Pilot q4_K_M (descriptive)** finished 06:17 UTC (100 calls, 28.8 min), exit 0, file
+  `feasibility_ollama-qwen3-vl-8b-instruct-q4_K_M_20261116T054822Z.jsonl`. **Study 1 q8_0 started 06:17:08 UTC**
+  (15:17 JST); the gate accepted the GO file.
 - No harness, config, prompt, rule or threshold changed.
 
 ## 2026-11-16 — Claude (OpenResearch agent): Phase A attempt stopped at G0
