@@ -2,6 +2,20 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-17 — Claude (OpenResearch agent): Study 1 complete; analysis; results report
+
+- **Study 1 q8_0** (`04_study1_q8_0.json`): 06:17:08–17:20:11 UTC 16 Nov (02:20 JST 17 Nov), exit 0, 1,440 rows,
+  `test_ollama-qwen3-vl-8b-instruct-q8_0_20261116T061709Z.jsonl`; 11.05 h, mean 27.6 s/call, 111 truncations.
+- **Study 1 q4_K_M** (`05_study1_q4_K_M.json`): 17:20:11–23:27:54 UTC (08:27 JST 17 Nov), exit 0, 1,440 rows,
+  `test_ollama-qwen3-vl-8b-instruct-q4_K_M_20261116T172011Z.jsonl`; 6.13 h, 15.3 s/call, 50 truncations.
+  Both runs were complete before the 12:00 JST cut-off.
+- **Analysis** (13:42 JST, after the cut-off, because the monitoring session lapsed overnight; complete data only, run
+  once): `analyze_study1.py --primary q8_0 --out runs/rtx5080/analysis <both files>` exit 0;
+  `diagnose_outputs.py` per precision exit 0. H1 supported (+10.8 pts, Holm p = .00026); H2 not supported
+  (−2.8 pts, Holm p = .34); manipulation check passed; q4_K_M +3.3 pts pooled vs q8_0 (95% CI 0.2–6.4), not
+  equivalent within ±5. Full report: `handoff/09_results_phase_A.md` (replaces the 16 Nov G0-stop version).
+- No harness, config, prompt, rule or threshold changed.
+
 ## 2026-11-16 (later) — Claude (OpenResearch agent): Phase A on the GB10, G0–G4
 
 - **Owner decision** (16 Nov): run on the GB10, in parallel with the work already on it, without stopping it.
