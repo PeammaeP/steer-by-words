@@ -1,0 +1,18 @@
+{
+  "notes": "Stage 3 visual-graph arm (handoff/13_prereg_visualgraph.md): DRY RUN, name-follower mock, 12 test edits; plumbing only, not a result.",
+  "spg": "data/SketchX-PRIS-Dataset/Perceptual Grouping/house.ndjson",
+  "spg_sha256": "32e5ef9b29590175cee6df16a089a0b0b9c2c4e1429e5bd7a5202c3a079a819a",
+  "set": "test",
+  "conds": [
+    "V0",
+    "V1",
+    "V2"
+  ],
+  "rule": "perp",
+  "limit": 12,
+  "out": "runs/stage3_visual/dryrun",
+  "backend": {
+    "type": "mock",
+    "kind": "name_follower"
+  }
+}

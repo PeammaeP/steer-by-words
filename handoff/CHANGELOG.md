@@ -2,6 +2,19 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-20 — Claude (OpenResearch agent): Stage 3 (visual graph) built and pre-registered
+
+- **Owner approval** recorded (`DECISIONS.md`). Pre-registration: `handoff/13_prereg_visualgraph.md`.
+- **New files. No protected file changed:**
+  - `harness/visual_graph.py`: V0/V1/V2 canvases, validated edges, collision-free labels;
+  - `harness/run_visual.py`: copy of run_graph.py routed to the visual conditions;
+  - `tools/analyze_visualgraph.py`: Stage 1's tests, reused;
+  - `harness/tests/test_visual_graph.py`: 3 tests;
+  - `config/stage3_visual/`: dry run, probe, full run.
+- **Checks:** 49/49 unit tests OK; dry run 12 edits PASS (3 distinct inputs per edit); 720/720 edge labels drawn
+  without overlap.
+- **Queue:** starts automatically after the Study 2 queue ends (probe, automatic check, then the full run).
+
 ## 2026-11-19 (night) — Claude (OpenResearch agent): Stage 1 complete and analysed
 
 - **Run:** `02_graphcheck_q8_0.json`, 1,080 / 1,080 rows, exit 0, 03:31-13:01 UTC. **Analysis:**

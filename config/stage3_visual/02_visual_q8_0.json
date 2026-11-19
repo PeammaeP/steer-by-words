@@ -1,0 +1,32 @@
+{
+  "notes": "Stage 3 visual-graph arm, pre-registered 20 Nov 2026 (handoff/13_prereg_visualgraph.md): 360 test edits x V0/V1/V2, perp, q8_0, num_predict 4096. Gate: Study 1 pilot GO. Run once; never edit after outputs.",
+  "spg": "data/SketchX-PRIS-Dataset/Perceptual Grouping/house.ndjson",
+  "spg_sha256": "32e5ef9b29590175cee6df16a089a0b0b9c2c4e1429e5bd7a5202c3a079a819a",
+  "set": "test",
+  "conds": [
+    "V0",
+    "V1",
+    "V2"
+  ],
+  "rule": "perp",
+  "limit": null,
+  "out": "runs/stage3_visual/q8_0",
+  "gate": "runs/rtx5080/pilot/pilot_decision.json",
+  "backend": {
+    "type": "ollama",
+    "model": "qwen3-vl:8b-instruct-q8_0",
+    "host": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "num_predict": 4096,
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": null,
+    "seed": 20261104,
+    "extra_options": {},
+    "think": null,
+    "keep_alive": "30m",
+    "cache": true,
+    "expected_digest": "cc61569a6185",
+    "max_prompt_frac": 0.9
+  }
+}
