@@ -71,6 +71,12 @@ IDs refer to `03_open_questions.md`.
 | 2026-11-19 13:45 JST | Class mapping | instance boxes drawn with names on test scenes 1 and 2 | names match the drawings (grass, bottle, grape, flower; picnic rug, dog, people, …) |
 | 2026-11-19 13:50 JST | Selection counts (test split) | objects per scene; planned rule "4–12 objects, ≥ 1 repeated category" | median 18 objects (min 6, max 43); 156 scenes with 4–12 objects, **152** with a repeated category (enough for 50 pilot + 100 test, with no spare). Most repeated: grass 70, cloud 55, people 48, tree 44, house 28 scenes. Data facts, not results; the rule is fixed in Study 2's own pre-registration. |
 
+### Study 2 gates (SketchyScene), `config/study2/`
+
+| Date | Gate | Measurement | Value |
+|---|---|---|---|
+| 2026-11-19 22:03 JST | Probe | `02_probe_q8_0.json` (1 pilot edit x S0-S4, cache off, num_predict 4096) | exit 0, digest check passed; prompt_eval_count S0 5,700 / S1 5,701 / S2 5,913 / S3 5,701 / S4 5,913; eval_count 297 / 633 / 354 / 432 / 620; done_reason stop x5; thinking_chars 0. Not a result. **PASS** |
+
 ### Phase B: two GB10 servers, `config/gb10/` (when available)
 
 | Date | Gate | Measurement | Value |
