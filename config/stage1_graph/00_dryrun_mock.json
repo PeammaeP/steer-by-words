@@ -1,0 +1,18 @@
+{
+  "notes": "Stage 1 graph check (handoff/10_plan_stage2.md): DRY RUN with the name-follower mock on 12 test edits; tests the plumbing only, not a result.",
+  "spg": "data/SketchX-PRIS-Dataset/Perceptual Grouping/house.ndjson",
+  "spg_sha256": "32e5ef9b29590175cee6df16a089a0b0b9c2c4e1429e5bd7a5202c3a079a819a",
+  "set": "test",
+  "conds": [
+    "GN",
+    "GE",
+    "GR"
+  ],
+  "rule": "perp",
+  "limit": 12,
+  "out": "runs/stage1_graph/dryrun",
+  "backend": {
+    "type": "mock",
+    "kind": "name_follower"
+  }
+}

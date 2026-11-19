@@ -1,0 +1,32 @@
+{
+  "notes": "Stage 1 graph check: G4-style probe, 1 test edit x GN/GE/GR, cache off, q8_0, num_predict 4096 (owner decision 19 Nov). Check prompt_eval_count, done_reason, thinking_chars. NOT a result.",
+  "spg": "data/SketchX-PRIS-Dataset/Perceptual Grouping/house.ndjson",
+  "spg_sha256": "32e5ef9b29590175cee6df16a089a0b0b9c2c4e1429e5bd7a5202c3a079a819a",
+  "set": "test",
+  "conds": [
+    "GN",
+    "GE",
+    "GR"
+  ],
+  "rule": "perp",
+  "limit": 1,
+  "out": "runs/stage1_graph/probe",
+  "gate": "runs/rtx5080/pilot/pilot_decision.json",
+  "backend": {
+    "type": "ollama",
+    "model": "qwen3-vl:8b-instruct-q8_0",
+    "host": "http://127.0.0.1:11434",
+    "num_ctx": 16384,
+    "num_predict": 4096,
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": null,
+    "seed": 20261104,
+    "extra_options": {},
+    "think": null,
+    "keep_alive": "30m",
+    "cache": false,
+    "expected_digest": "cc61569a6185",
+    "max_prompt_frac": 0.9
+  }
+}

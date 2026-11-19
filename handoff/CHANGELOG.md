@@ -2,6 +2,22 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-19 — Claude (OpenResearch agent): Stage 1 graph check prepared (no output yet)
+
+- **Owner decisions** recorded (`DECISIONS.md`, 2026-11-19). Plan and pre-registration: `handoff/10_plan_stage2.md`.
+- **Study 1 relation flaw** recorded as a limitation (`DECISIONS.md`); Study 1 is not changed.
+- **New code. No protected file changed** (`build.py`, `score.py`, `spg.py`, `sketchagent_prompts.py`,
+  `models.py`, `run.py` and `validate.py` are byte-identical):
+  - `harness/graph_inputs.py`: GN/GE/GR inputs = C1 + a JSON `<graph>`, the corrected relation rule, and a
+    validator;
+  - `harness/run_graph.py`: entry point that reuses run_config's checks, backends and gate, and routes only the
+    new conditions;
+  - `harness/tests/test_graph_inputs.py`: 7 tests;
+  - `tools/analyze_graphcheck.py`: pre-registered tests G-A, G-B;
+  - `config/stage1_graph/`: dry run, probe and full run, q8_0, num_predict 4096.
+- **Checks:** 38/38 unit tests OK. `validate_all.sh`: both clean runs exit 0, all 6 plants exit 1, logs unchanged.
+  Mock dry run (12 edits) passes; inputs differ across GN/GE/GR for every edit; the analysis refuses partial data.
+
 ## 2026-11-17 — Claude (OpenResearch agent): Study 1 complete; analysis; results report
 
 - **Study 1 q8_0** (`04_study1_q8_0.json`): 06:17:08–17:20:11 UTC 16 Nov (02:20 JST 17 Nov), exit 0, 1,440 rows,
