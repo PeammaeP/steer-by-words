@@ -2,6 +2,24 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-19 (later) — Claude (OpenResearch agent): Study 2 built and pre-registered (no Study 2 output yet)
+
+- **Pre-registration:** `handoff/11_prereg_study2.md`; design choices recorded in `DECISIONS.md`.
+- **New files. No protected file changed:**
+  - `harness/scenes.py`: loader, grid mapping, selection, edits, inputs S0-S4 and scorer;
+  - `harness/run_scenes.py`: entry point that reuses run_config's backends and gate, with mocks for dry runs;
+  - `tools/ss_extract.py`: SketchyScene masks to derived JSON (isolated environment with scipy);
+  - `tools/pilot_decision_scenes.py`: Study 1's floor rule applied to scenes;
+  - `tools/analyze_study2.py`: H1s, H2s, H3 and the checks;
+  - `harness/tests/test_scenes.py`: 8 tests;
+  - `config/study2/`: two dry runs, probe, pilot and confirmatory run.
+- **Data:** derived instance boxes for all splits (sha256 pinned in the configs; not committed). 1,079 qualifying
+  scenes: 50 pilot and 100 test.
+- **Checks:**
+  - 46/46 unit tests OK.
+  - Oracle mock: 100% success, and the gate returns STOP_CEILING, as it must.
+  - Name-follower mock: S1/S2/S4 at 100%, S0 at 5%, S3 at 2.5%. The analysis runs end to end.
+
 ## 2026-11-19 — Claude (OpenResearch agent): Stage 1 graph check prepared (no output yet)
 
 - **Owner decisions** recorded (`DECISIONS.md`, 2026-11-19). Plan and pre-registration: `handoff/10_plan_stage2.md`.

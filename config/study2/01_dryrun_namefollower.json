@@ -1,0 +1,22 @@
+{
+  "notes": "Study 2 DRY RUN, name-follower mock, first 40 test edits x S0-S4: plumbing only, not a result.",
+  "set": "test",
+  "conds": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "limit": 40,
+  "out": "runs/study2/dryrun_names",
+  "backend": {
+    "type": "mock",
+    "kind": "name_follower"
+  },
+  "derived_sha256": {
+    "train": "a95b4793e782b20d40693b8d806d60276c9bc659a2a34eb25400a6ad0a4ce0e5",
+    "val": "199cbaad6a824fac540322447d27fd85f31d15400a12d8a02d745b431a40143b",
+    "test": "cdf6f728e3bd93b1e3cf27e42997a5755c2d27893727987ce14c1e562e9f94b6"
+  }
+}
