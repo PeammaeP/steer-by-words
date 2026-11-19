@@ -2,6 +2,15 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-19 (night) — Claude (OpenResearch agent): Stage 1 complete and analysed
+
+- **Run:** `02_graphcheck_q8_0.json`, 1,080 / 1,080 rows, exit 0, 03:31-13:01 UTC. **Analysis:**
+  `tools/analyze_graphcheck.py`, run once on the complete file.
+- **Results:** GN 46.1%, GE 39.2%, GR 36.7%.
+  - G-A, GE vs GN: -6.9 pts [-11.7, -2.2], Holm p = .019. Not supported; significant in the opposite direction.
+  - G-B, GE vs GR: +2.5 pts [-1.7, 6.7], p = .35. Not supported.
+- Report: `handoff/12_results_stage1.md`. The Study 2 queue started its probe automatically at 13:01 UTC.
+
 ## 2026-11-19 (later) — Claude (OpenResearch agent): Study 2 built and pre-registered (no Study 2 output yet)
 
 - **Pre-registration:** `handoff/11_prereg_study2.md`; design choices recorded in `DECISIONS.md`.
