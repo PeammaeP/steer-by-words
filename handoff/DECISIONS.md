@@ -55,6 +55,13 @@ IDs refer to `03_open_questions.md`.
 | 2026-11-16 13:39–14:10 JST | G4 determinism | `01_determinism_*` run twice each (10 feasibility edits × C0, C2 = 20 calls/run, cache off); `tools/compare_runs.py` on the two runs | q8_0: **exit 2**: raw_differs 8/20, class_differs 0, success_flips 0. q4_K_M: **exit 2**: raw_differs 6/20, class_differs 2, success_flips 2. Recorded as the noise floor (same inputs; GPU shared with vLLM). Over the 40 calls per precision: q8_0 mean 28.2 s/call (median 17.0, 9.7–124.0), eval_count mean 666 (median 390, max 3,000), done_reason stop 36 / **length 4**, thinking_chars max 0, warm decode median 23.3 tok/s; q4_K_M mean 17.0 s/call (median 13.2, 6.7–84.4), eval_count mean 578 (median 425, max 3,000), done_reason stop 38 / **length 2**, thinking_chars 0, 33.8 tok/s. prompt_eval_count C0 5,884–6,084, C2 5,904–6,097 (≤ 0.37 × num_ctx). `length` = num_predict 3,000 reached; kept as is (config fixed; those outputs are scored as they fall). Wall time: q8_0 pair 18.9 min, q4_K_M pair 11.7 min. **PASS** (no stop condition). |
 | 2026-11-16 14:48 JST | G6 | `02_pilot_q8_0` (50 feasibility edits × C0, C1; 100 calls, 05:10:23–05:48:21 UTC, 37.9 min ≈ 22.7 s/call) → `pilot_decision.py` → `runs/rtx5080/pilot/pilot_decision.json` (input sha256 `83f8f8a1…`) | **Decision: GO** (rule perp, digest `cc61569a…`). C0: success 11/50 (22%, 95% CI 12–36%), parse 48/50, copied example 0/50, size-matched chance 5.95/50, p = 0.0251 (needed ≥ 12) → C0 alone is **not** above chance at α = .025. C1: success 20/50 (40%, 95% CI 26–55%), parse 49/50, copied 0/50, chance 6.01/50, p = 1.0e-7. Checks: F1_format True, F2_copy True, F3_above_chance True (via C1), ceiling hit False. Pilot is a gate, not a test of H1. |
 
+### Stage 1 graph check (SPG houses), `config/stage1_graph/`
+
+| Date | Gate | Measurement | Value |
+|---|---|---|---|
+| 2026-11-19 12:30 JST | Pre-run checks | unit tests; `validate_all.sh`; mock dry run | 38/38 OK; clean 0/0, plants 6/6 = 1, logs unchanged; dry run 12 edits PASS, GN/GE/GR input hashes differ for 12/12 edits |
+| 2026-11-19 12:30 JST | Probe | `01_probe_q8_0.json` (1 test edit x GN/GE/GR, cache off, num_predict 4096) | exit 0, digest check passed; prompt_eval_count GN 6,074 / GE 6,132 / GR 6,132; eval_count 578 / 445 / 409; done_reason stop x3; thinking_chars 0; 30.9 / 19.0 / 17.5 s; `ollama ps` 11 GB 100% GPU 16384. Not a result. **PASS** |
+
 ### Phase B: two GB10 servers, `config/gb10/` (when available)
 
 | Date | Gate | Measurement | Value |
