@@ -62,6 +62,14 @@ IDs refer to `03_open_questions.md`.
 | 2026-11-19 12:30 JST | Pre-run checks | unit tests; `validate_all.sh`; mock dry run | 38/38 OK; clean 0/0, plants 6/6 = 1, logs unchanged; dry run 12 edits PASS, GN/GE/GR input hashes differ for 12/12 edits |
 | 2026-11-19 12:30 JST | Probe | `01_probe_q8_0.json` (1 test edit x GN/GE/GR, cache off, num_predict 4096) | exit 0, digest check passed; prompt_eval_count GN 6,074 / GE 6,132 / GR 6,132; eval_count 578 / 445 / 409; done_reason stop x3; thinking_chars 0; 30.9 / 19.0 / 17.5 s; `ollama ps` 11 GB 100% GPU 16384. Not a result. **PASS** |
 
+### Study 2 data (SketchyScene-7k), measurements before any design is fixed
+
+| Date | Item | Measurement | Value |
+|---|---|---|---|
+| 2026-11-19 13:35 JST | Fetch | archive sha256; file counts | `a2f76f7c…540b`, 786,718,895 bytes; train 5,617 / val 535 / test 1,113 scenes (matches the README) |
+| 2026-11-19 13:45 JST | Class mapping | instance boxes drawn with names on test scenes 1 and 2 | names match the drawings (grass, bottle, grape, flower; picnic rug, dog, people, …) |
+| 2026-11-19 13:50 JST | Selection counts (test split) | objects per scene; planned rule "4–12 objects, ≥ 1 repeated category" | median 18 objects (min 6, max 43); 156 scenes with 4–12 objects, **152** with a repeated category (enough for 50 pilot + 100 test, with no spare). Most repeated: grass 70, cloud 55, people 48, tree 44, house 28 scenes. Data facts, not results; the rule is fixed in Study 2's own pre-registration. |
+
 ### Phase B: two GB10 servers, `config/gb10/` (when available)
 
 | Date | Gate | Measurement | Value |
