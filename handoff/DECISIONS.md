@@ -80,6 +80,12 @@ IDs refer to `03_open_questions.md`.
 | 2026-11-19 22:03 JST | Probe | `02_probe_q8_0.json` (1 pilot edit x S0-S4, cache off, num_predict 4096) | exit 0, digest check passed; prompt_eval_count S0 5,700 / S1 5,701 / S2 5,913 / S3 5,701 / S4 5,913; eval_count 297 / 633 / 354 / 432 / 620; done_reason stop x5; thinking_chars 0. Not a result. **PASS** |
 | 2026-11-19 23:40 JST | G6 pilot | `03_pilot_q8_0.json` (50 pilot edits x S0/S1; 100 calls, 13:03-14:39 UTC) -> `tools/pilot_decision_scenes.py` -> `runs/study2/pilot/pilot_decision.json` | **Decision: GO.** S0 17/50 (34%, CI 21-49%), parse 49/50, copied 0, size-matched chance 7.0 (p = .0002, needed >= 13); S1 20/50 (40%, CI 26-55%), parse 47/50, copied 0, chance 6.4 (p < .0001, needed >= 12). F1, F2, F3 True; ceiling not hit. The pilot is a gate, not a test. Study 2 started automatically at 14:39:52 UTC. |
 
+### Stage 3 gates (visual graph), `config/stage3_visual/`
+
+| Date | Gate | Measurement | Value |
+|---|---|---|---|
+| 2026-11-21 00:53 JST | Probe | `01_probe_q8_0.json` (1 test edit x V0/V1/V2, cache off, num_predict 4096) | exit 0, digest check passed; prompt_eval_count 5,994 for all three (identical text, same image size); eval_count 666 / 414 / 461; done_reason stop x3; thinking_chars 0. Not a result. **PASS**. Full run started 15:53 UTC. |
+
 ### Phase B: two GB10 servers, `config/gb10/` (when available)
 
 | Date | Gate | Measurement | Value |
