@@ -2,6 +2,17 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-21 — Claude (OpenResearch agent): Study 2 complete and analysed
+
+- **Run:** `04_study2_q8_0.json`, 2,000 / 2,000 rows, exit 0 (14:39 UTC 19 Nov to 15:51 UTC 20 Nov; GPU shared).
+  **Analysis:** `tools/analyze_study2.py`, run once on the complete file.
+- **Results:**
+  - H1s supported: S1 vs S0 +15.5 pts, Holm p = 2.7e-8.
+  - H2s not supported, opposite sign: S2 vs S1 -8.0 pts, Holm p = .009.
+  - H3 not supported: -2.0, p = .78.
+  - Names used: S1 vs S3 +17.0. Edge content not used: S2 vs S4 -3.0, p = .26.
+- Report: `handoff/14_results_study2.md`. The Stage 3 queue starts automatically after the Study 2 queue.
+
 ## 2026-11-20 — Claude (OpenResearch agent): Stage 3 (visual graph) built and pre-registered
 
 - **Owner approval** recorded (`DECISIONS.md`). Pre-registration: `handoff/13_prereg_visualgraph.md`.
