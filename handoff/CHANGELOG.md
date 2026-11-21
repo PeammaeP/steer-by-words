@@ -2,6 +2,25 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-21 (night) — Claude (OpenResearch agent): final deck v2 in the course's 7-part logic
+
+- **Why:** the owner sent the course's suggested structure: Background, Problem, What's new, Pipeline,
+  Method/Demo, Evaluation, Discussion. The owner also asked for the contributions and practitioner takeaways,
+  appraised with the scientific-critical-thinking skill.
+- **What:** `steer_by_words_final_v2.pptx` (+ `.pdf`), built by `build_final_deck_v2.py`. It has 17 main slides and
+  7 backups, with a section roadmap on each slide. v1 is unchanged.
+  - New slides: Background & motivation; What's new (4 contributions); Takeaways for practitioners (6 points, each
+    tagged strong, moderate, method lesson or untested design idea).
+  - The precision ablation moved to the backups.
+  - New references backup slide. It includes Scientific Agent Skills (arXiv:2609.00065, checked against the arXiv
+    record), as the skill asks.
+- **New numbers, all read from files:**
+  - From the scoring validation (`harness/runs_validate/*_clean.summary.json`): random marks pass 7.8% under perp
+    and 22.5% under the one-axis rule.
+  - On the limitations slide: under the one-axis (lenient) rule, the Study 1 names gain is +5.6 pp, Holm p = .099
+    (`analysis.json` → `secondary.deck_rule`). This limitation was already in `09_results_phase_A.md` §5.
+- **Checks:** pptx validation passed; all 24 slides rendered and inspected; two overlaps fixed.
+
 ## 2026-11-21 (evening) — Claude (OpenResearch agent): final presentation deck
 
 - **What:** the final course deck, 15 main slides and 5 backups, as a local file (nothing uploaded). It covers all four
