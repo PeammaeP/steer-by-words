@@ -2,6 +2,15 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-21 (later) — Claude (OpenResearch agent): Stage 3 complete and analysed
+
+- **Run:** `02_visual_q8_0.json`, 1,080 / 1,080 rows, exit 0 (15:53 UTC 20 Nov to 00:49 UTC 21 Nov).
+  **Analysis:** `tools/analyze_visualgraph.py`, run once on the complete file.
+- **Results:** V0 45.6%, V1 46.4%, V2 50.0%.
+  - V-A, V1 vs V0: +0.8 pts, Holm p = .85. Not supported.
+  - V-B, V1 vs V2: -3.6 pts, Holm p = .47. Not supported.
+- Report: `handoff/15_results_stage3.md`, with a synthesis of Stage 1, Study 2 and Stage 3. The GPU queue is empty.
+
 ## 2026-11-21 — Claude (OpenResearch agent): Study 2 complete and analysed
 
 - **Run:** `04_study2_q8_0.json`, 2,000 / 2,000 rows, exit 0 (14:39 UTC 19 Nov to 15:51 UTC 20 Nov; GPU shared).
