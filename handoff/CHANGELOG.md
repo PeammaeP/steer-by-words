@@ -2,6 +2,24 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-21 (evening) — Claude (OpenResearch agent): final presentation deck
+
+- **What:** the final course deck, 15 main slides and 5 backups, as a local file (nothing uploaded). It covers all four
+  experiments: Study 1, Stage 1, Study 2 and Stage 3. Location, outside this repo:
+  `~/.local/share/openresearch/files/steer-by-words/phaseA-results/final/steer_by_words_final.pptx` (+ `.pdf`).
+- **How:**
+  - `build_final_deck.py`, `make_final_figures.py` and `make_examples_final.py` in that folder read every number from
+    the four `analysis.json` files, the two pilot decisions and the run logs.
+  - The examples were picked by fixed rules, written in the scripts. Scene: the first repeated edit by ID with S1 correct
+    and S2 wrong copy; 9 such edits, 2 the other way. House: Progress 2 example A shown under V0, V1 and V2.
+  - Harness used read-only; no protected file, config or run changed.
+- **Content:**
+  - No human-rater step, per D9.
+  - Owner's Progress 2 wording kept.
+  - Progress 2 errors corrected: −2.8 pp is the overall H2 (between edits: −5.0); 9 margin settings, not 8.
+  - One SketchyScene drawing on slide 11, attributed (CC BY-NC-SA 3.0).
+- **Checks:** pptx validation passed; all 20 slides rendered through LibreOffice and inspected; overlaps fixed.
+
 ## 2026-11-21 (later) — Claude (OpenResearch agent): Stage 3 complete and analysed
 
 - **Run:** `02_visual_q8_0.json`, 1,080 / 1,080 rows, exit 0 (15:53 UTC 20 Nov to 00:49 UTC 21 Nov).
