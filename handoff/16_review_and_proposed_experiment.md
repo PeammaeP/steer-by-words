@@ -44,8 +44,8 @@ is a proposal: the decision belongs to Peam.
 
 **Important**
 1. **The perp rule accepts edits drawn on top of the anchor.** It requires the centre to be past the anchor's
-   centre, but not that the box be outside the anchor. Post hoc count: 16-23% of the scored successes have their
-   centre inside the anchor box (Study 2: S0 18/113, S1 28/175, S2 31/143; Study 1: C0 14/78, C1 21/98 one-part
+   centre, but not that the box be outside the anchor. Post hoc count: 13-23% of the scored successes have their
+   centre inside the anchor box (range 13-23% over the nine inputs; Study 2: S0 18/113, S1 28/175, S2 31/143; Study 1: C0 14/78, C1 21/98, C3 10/79 one-part
    successes). The share is similar across inputs, and with those removed the direction of every main result holds
    (descriptive: names +8.9 pp houses, +13.0 pp scenes; graph -8.8 pp scenes). Absolute success rates are inflated
    by about a fifth.

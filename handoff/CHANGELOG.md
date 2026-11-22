@@ -2,6 +2,15 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-22 (later 2) — Claude (OpenResearch agent): Stage 4 running; deck and references updated
+
+- Stage 4 probe passed (DECISIONS.md); full run of 1,600 calls started 00:56 UTC in tmux `sbw-stage4`.
+- Deck v2: limitations slide now states that the scoring rule accepts edits drawn on top of the target. References
+  fixed in the deck and `paper.tex`: Qwen3-VL authors (Bai et al.), Graph-of-Mark as AAAI 2026.
+- **Correction:** the share of successes with the centre inside the anchor box is 13-23% across the nine inputs, not
+  16-23% (C3 is 12.7%). Fixed in `16_review_and_proposed_experiment.md`. `17_prereg_leangraph.md` quotes the old
+  range in its background; it is left as committed.
+
 ## 2026-11-22 (later) — Claude (OpenResearch agent): Stage 4 pre-registered
 
 - Owner approved the lean-graph experiment ("Yes"). Pre-registration: `handoff/17_prereg_leangraph.md`.
