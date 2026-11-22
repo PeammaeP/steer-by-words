@@ -2,6 +2,14 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-22 — Claude (OpenResearch agent): review of related work and correctness
+
+- `handoff/16_review_and_proposed_experiment.md`: independent recomputation (all 11 comparisons match; Study 2
+  re-score 0 of 2,000 disagreements; 49 tests pass), reference check (11 of 12 verified; two entries to fix),
+  comparison with Graph-of-Mark, four concerns, and one proposed experiment (lean graph with a length control).
+- New read-only script `tools/recheck_independent.py`. No run, config, protected file or result changed.
+- Post hoc, descriptive: 16-23% of scored successes have their centre inside the anchor box.
+
 ## 2026-11-21 (night) — Claude (OpenResearch agent): final deck v2 in the course's 7-part logic
 
 - **Why:** the owner sent the course's suggested structure: Background, Problem, What's new, Pipeline,
