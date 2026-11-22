@@ -2,6 +2,13 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-22 (later) — Claude (OpenResearch agent): Stage 4 pre-registered
+
+- Owner approved the lean-graph experiment ("Yes"). Pre-registration: `handoff/17_prereg_leangraph.md`.
+- New files only: `harness/lean.py`, `harness/run_lean.py`, `harness/tests/test_lean.py`, `config/stage4_lean/`
+  (dry run, probe, full run), `tools/analyze_lean.py`. No protected file and no file that produced outputs changed.
+- Checks: 51 tests pass; oracle dry run 400 / 400 in S1, L1, L2, L3 (plumbing only, not a result).
+
 ## 2026-11-22 — Claude (OpenResearch agent): review of related work and correctness
 
 - `handoff/16_review_and_proposed_experiment.md`: independent recomputation (all 11 comparisons match; Study 2
