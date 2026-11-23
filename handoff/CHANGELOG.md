@@ -2,6 +2,16 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-23 (later 3) — Claude (OpenResearch agent): 15-minute deck (v4)
+
+- Owner: "No more than 15 mins for slides."
+- `steer_by_words_final_v4.pptx` (+ `.pdf`): 15 main slides. Stage 3, Stage 4 and the scene demo moved to the backups;
+  their results stay in the synthesis figure and the answers table. The course's important sections (background,
+  problem, what's new, pipeline, method) are kept.
+- A time cue opens every main slide's notes: 13.6 min planned in all; the notes read aloud take about 11.8 min at
+  140 words per minute. The limitations and takeaways notes were shortened to fit.
+- Checks: pptx validation passed; all slides rendered and inspected; no stray braces in slides or notes.
+
 ## 2026-11-23 (later 2) — Claude (OpenResearch agent): deadline recorded
 
 - Owner: "25 Nov date is the deadline" (DECISIONS.md, D8 update). Results frozen at the five completed experiments.
