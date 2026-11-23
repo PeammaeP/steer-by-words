@@ -88,6 +88,7 @@ IDs refer to `03_open_questions.md`.
 |---|---|---|---|
 | 2026-11-21 00:53 JST | Probe | `01_probe_q8_0.json` (1 test edit x V0/V1/V2, cache off, num_predict 4096) | exit 0, digest check passed; prompt_eval_count 5,994 for all three (identical text, same image size); eval_count 666 / 414 / 461; done_reason stop x3; thinking_chars 0. Not a result. **PASS**. Full run started 15:53 UTC. |
 | 2026-11-22 09:56 JST | Probe (Stage 4) | `config/stage4_lean/01_probe_q8_0.json` (1 test edit x S1/L1/L2/L3, cache off, num_predict 4096) | exit 0, digest check passed; prompt_eval_count S1 5,860 / L1 6,025 / L2 6,025 / L3 6,744; eval_count 284 / 700 / 409 / 263; done_reason stop x4; thinking_chars 0. Not a result. **PASS**. Full run started 00:56 UTC. |
+| 2026-11-23 12:50 JST | Stage 4 analysis | `tools/analyze_lean.py` once on the complete run (1,600 / 1,600 rows, exit 0, ended 14:26 UTC 22 Nov) | H-L1 +4.0 pp, Holm p = .68; H-L2 +2.5, Holm .68; H-L3 -4.8, Holm .25: **none supported**. Observation: identical S1 inputs re-run gave a different success outcome on 84 / 400 edits (21.0%); earlier flip-rate readings corrected in reports 09, 12, 14, 15. Report: `18_results_stage4.md`. |
 
 ### Phase B: two GB10 servers, `config/gb10/` (when available)
 

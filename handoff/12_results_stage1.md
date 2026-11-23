@@ -69,3 +69,10 @@ accuracy.
 The finding sharpens H3: if the model ignores edge content even when it is correct, a relations gain on
 repeated anchors (S2 vs S1) is unlikely. The S4 check will show whether that also holds in scenes. Study 2 runs
 as pre-registered; nothing in its design changes because of this result.
+
+## Correction, 23 Nov 2026
+
+A re-run of identical inputs in Stage 4 (`18_results_stage4.md` §3) changed the success outcome on 21.0% of edits
+(class on 31.5%). Flip rates between conditions in this report (DR, class divergence) are at or near that noise
+floor, so they do not show that the manipulated content changes outcomes. The confirmatory paired tests are not
+affected.

@@ -83,3 +83,10 @@ Study 2 JSON on scenes), naming the objects helps this model place edits, while 
 relations as text hurts, and the model does not use their content. The ambiguity case (repeated objects), where
 relations should matter most, shows no gain either. Stage 3 (the graph drawn on the image) runs next and asks
 whether the drawn form fares differently.
+
+## Correction, 23 Nov 2026
+
+A re-run of identical inputs in Stage 4 (`18_results_stage4.md` §3) changed the success outcome on 21.0% of edits
+(class on 31.5%). Flip rates between conditions in this report (DR, class divergence) are at or near that noise
+floor, so they do not show that the manipulated content changes outcomes. The confirmatory paired tests are not
+affected.

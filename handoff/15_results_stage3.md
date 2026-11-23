@@ -72,3 +72,10 @@ The model never used the content of explicit pairwise spatial relations to place
 
 The names, by contrast, are used: +10.8 points in Study 1 and +15.5 in Study 2, and shuffling them removes the
 gain. For Qwen3-VL-8B-Instruct, used zero-shot in this SketchAgent setting, naming the parts is what helps.
+
+## Correction, 23 Nov 2026
+
+A re-run of identical inputs in Stage 4 (`18_results_stage4.md` §3) changed the success outcome on 21.0% of edits
+(class on 31.5%). Flip rates between conditions in this report (DR, class divergence) are at or near that noise
+floor, so they do not show that the manipulated content changes outcomes. The confirmatory paired tests are not
+affected.

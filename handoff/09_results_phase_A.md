@@ -212,3 +212,10 @@ The first version (16 Nov, commit `a8cec58`) reported the G0 stop on the first a
 busy GPU. The owner then decided to run on the GB10 (`DECISIONS.md`, 2026-11-16), and this version replaces it.
 `START_HERE.md` §2 item 1 ("No real model has ever been called") is now out of date. It was left unedited for the
 owner to update.
+
+## Correction, 23 Nov 2026
+
+A re-run of identical inputs in Stage 4 (`18_results_stage4.md` §3) changed the success outcome on 21.0% of edits
+(class on 31.5%). Flip rates between conditions in this report (DR, class divergence) are at or near that noise
+floor, so they do not show that the manipulated content changes outcomes. The confirmatory paired tests are not
+affected.

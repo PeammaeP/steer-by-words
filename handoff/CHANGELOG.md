@@ -2,6 +2,14 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-23 — Claude (OpenResearch agent): Stage 4 complete and analysed
+
+- **Run:** `02_lean_q8_0.json`, 1,600 / 1,600 rows, exit 0 (00:56 to 14:26 UTC 22 Nov). **Analysis:** `tools/analyze_lean.py`,
+  run once on the complete file.
+- **Results:** none of H-L1 (+4.0, Holm .68), H-L2 (+2.5, Holm .68), H-L3 (-4.8, Holm .25) supported.
+- **Run-to-run variation:** identical S1 inputs gave a different success outcome on 21.0% of edits. Dated corrections
+  appended to reports 09, 12, 14 and 15 (flip rates are at this noise floor). Report: `handoff/18_results_stage4.md`.
+
 ## 2026-11-22 (later 2) — Claude (OpenResearch agent): Stage 4 running; deck and references updated
 
 - Stage 4 probe passed (DECISIONS.md); full run of 1,600 calls started 00:56 UTC in tmux `sbw-stage4`.
