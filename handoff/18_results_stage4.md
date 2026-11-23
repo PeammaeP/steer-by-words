@@ -48,7 +48,7 @@ success outcome on 21% of edits (§3).
 ## 3. Run-to-run variation (new; affects earlier interpretations)
 
 S1 here and S1 in Study 2 have identical inputs (input hash equal for 400 / 400), model digest, server version and
-decoding settings. The runs were three days apart.
+decoding settings. The two runs of each edit were about 2 days apart (1.9-2.4 days; corrected on 23 Nov from "three days").
 
 | Measure | Value |
 |---|---|

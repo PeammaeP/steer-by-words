@@ -2,6 +2,15 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-23 (later 4) — Claude (OpenResearch agent): final readiness check
+
+- Stage 4's three tests recomputed independently: identical to `analysis.json` (diffs, pairs, p, Holm p).
+- **Correction:** the two runs of identical S1 inputs were about 2 days apart (1.9-2.4 days per edit, from the call
+  logs), not "three days". Fixed in `18_results_stage4.md`, decks v3 and v4, and the `F6_run_to_run` label.
+- Typed-in numbers on the slides (houses, edits, scenes, versions, dates) audited against the records: no other errors.
+- Deck v4: new backup slide comparing the set-up with Graph-of-Mark (quotes checked against the paper's text), and a
+  pointer to it in the slide 10 notes. Main slides and timing unchanged. pptx validation passed; slides rendered.
+
 ## 2026-11-23 (later 3) — Claude (OpenResearch agent): 15-minute deck (v4)
 
 - Owner: "No more than 15 mins for slides."
