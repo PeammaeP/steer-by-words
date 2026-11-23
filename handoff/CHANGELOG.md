@@ -2,6 +2,20 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-23 (later 5) — Claude (OpenResearch agent): academic version of the deck
+
+- Owner asked for an academic slide deck (academic-pptx skill). The skill requires outline approval for decks over
+  10 slides; the owner chose the 14-content-slide outline, Arial, and name and JAIST as the contact line.
+- **Output:** `phaseA-results/final/academic/steer_by_words_academic.pptx` (+ `.pdf`), 28 slides:
+  - 15 talk slides, with Conclusions last;
+  - References;
+  - appendix A1–A12.
+- **Format:** action titles; body text at least 20 pt; one exhibit per results slide; figures redrawn at slide
+  size (`make_academic_figures.py`); 10 x 5.625 in, three colors.
+- **Timing:** time cues in the notes total 12.8 min.
+- **Checks:** pptx validation passed; all slides rendered and inspected; font audit (Arial only); ghost-deck test.
+  No numbers typed in: all are read from the analysis files.
+
 ## 2026-11-23 (later 4) — Claude (OpenResearch agent): final readiness check
 
 - Stage 4's three tests recomputed independently: identical to `analysis.json` (diffs, pairs, p, Holm p).
