@@ -2,6 +2,15 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-23 (later) — Claude (OpenResearch agent): final deck v3
+
+- `steer_by_words_final_v3.pptx` (+ `.pdf`) in the artifacts folder `phaseA-results/final/`: v2 plus a Stage 4 slide,
+  lean-graph rows in the synthesis figure, run-to-run variation (limitations card, backup slide), five experiments
+  in the design table. 18 main slides, 8 backups. v1 and v2 are kept.
+- Fixed in v1, v2 and v3: one speaker note printed a literal "{NOBJ[0]} to {NOBJ[1]}" (missing f-string prefix).
+  All three decks scanned: no other stray braces outside the intended JSON examples.
+- Checks: pptx validation passed; changed slides rendered and inspected; two wrapped titles shortened.
+
 ## 2026-11-23 — Claude (OpenResearch agent): Stage 4 complete and analysed
 
 - **Run:** `02_lean_q8_0.json`, 1,600 / 1,600 rows, exit 0 (00:56 to 14:26 UTC 22 Nov). **Analysis:** `tools/analyze_lean.py`,
