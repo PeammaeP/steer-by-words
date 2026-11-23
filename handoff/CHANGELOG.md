@@ -2,6 +2,12 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-23 (later 2) — Claude (OpenResearch agent): deadline recorded
+
+- Owner: "25 Nov date is the deadline" (DECISIONS.md, D8 update). Results frozen at the five completed experiments.
+- Deck v3 footer now reads "Steer by Words · Final presentation · I665E · 25 November 2026", as in the owner's
+  Progress 2 deck. Rebuilt, validated, PDF re-exported.
+
 ## 2026-11-23 (later) — Claude (OpenResearch agent): final deck v3
 
 - `steer_by_words_final_v3.pptx` (+ `.pdf`) in the artifacts folder `phaseA-results/final/`: v2 plus a Stage 4 slide,
