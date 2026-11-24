@@ -99,3 +99,9 @@ decoding settings. The two runs of each edit were about 2 days apart (1.9-2.4 da
 - One model; perp rule; the H-L3 effect is borderline and depends on the rule (secondary).
 - L3 matches S2's length at 93% of characters, not exactly.
 - Cross-run comparisons (L3 vs Study 2's S2) carry the run-to-run noise in §3.
+
+## Reading note (24 Nov 2026)
+
+Where this report says that relation or edge content is "not used", "not read" or "ignored", read it as: no reliable
+evidence that correct relations improved placement over inverted ones. A nonsignificant difference does not show
+equivalence, and the placement metric cannot show what the model processes internally.

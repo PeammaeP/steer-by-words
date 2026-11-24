@@ -90,3 +90,9 @@ A re-run of identical inputs in Stage 4 (`18_results_stage4.md` §3) changed the
 (class on 31.5%). Flip rates between conditions in this report (DR, class divergence) are at or near that noise
 floor, so they do not show that the manipulated content changes outcomes. The confirmatory paired tests are not
 affected.
+
+## Reading note (24 Nov 2026)
+
+Where this report says that relation or edge content is "not used", "not read" or "ignored", read it as: no reliable
+evidence that correct relations improved placement over inverted ones. A nonsignificant difference does not show
+equivalence, and the placement metric cannot show what the model processes internally.

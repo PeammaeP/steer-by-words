@@ -49,6 +49,11 @@ is a proposal: the decision belongs to Peam.
    successes). The share is similar across inputs, and with those removed the direction of every main result holds
    (descriptive: names +8.9 pp houses, +13.0 pp scenes; graph -8.8 pp scenes). Absolute success rates are inflated
    by about a fifth.
+   **Correction, 24 Nov 2026.** The text above covers nine inputs only. Over all 18 inputs of the five experiments
+   the share is 12.4-24.3%. With those successes removed every confirmatory contrast keeps its direction except
+   H3, which is near zero either way (-2.0 -> +0.5 pp). Stage 1 graph -6.9 -> -9.2; Stage 4 H-L1 +4.0 -> +2.0,
+   H-L2 +2.5 -> +2.5, H-L3 -4.8 -> -7.5. The non-confirmatory all-edits L1 - S1 also changes sign (+1.5 -> -0.2).
+   "Every main result" was therefore too strong.
 2. **The scene graphs are larger than the range where the closest prior work finds a benefit** (see 3). "Relations
    never helped" is tested for all-pairs graphs only.
 3. **Two explanations for the JSON drop are not separated:** the content misleads, or the extra text makes the

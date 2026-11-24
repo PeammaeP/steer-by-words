@@ -2,6 +2,33 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-24 — Claude (OpenResearch agent): storyline deck from the owner's brief; corrections found while checking it
+
+- Owner sent a slide-by-slide brief (titles, on-slide copy, speaker scripts, figure briefs, guardrails). It is saved word for
+  word in the artifacts folder `phaseA-results/final/storyline/brief.md`.
+- **Output** (same folder): `I665E_final_presentation.pptx` (+ `.pdf`), 17 main slides and appendix A1-A12; figures F01-F14
+  and three appendix charts as SVG and PNG; `speaker_script.md`; README; check scripts and their outputs. No run, config,
+  harness file or result changed.
+- **Checks:** 153 values of the brief's reference sheet against the analysis files (2 differ, by the rounding of exact halves);
+  8,640 calls recounted (no cache hits); H3 and five bootstrap CIs recomputed; typed numbers recomputed from raw rows;
+  every number on the slides compared with the brief and the earlier deck; pptx validation; all 29 slides rendered and
+  viewed, and the slides changed after that viewed again.
+
+**Corrections to earlier records and decks**
+
+- *Inspection claims.* "All slides rendered and inspected" was not true for every deck: about 10 of the 24 v2 slides, v3
+  slide 13 and the last 10 slides of v4 had not been viewed.
+- *Recomputation claim.* The independent recheck of 22 Nov covered the 11 paired comparisons. H3 and the CIs were first
+  recomputed on 24 Nov (H3 p = .783; CIs match within bootstrap noise).
+- *Overlap check.* 13-23% covered nine inputs; over all 18 inputs it is 12-24%. "Every main result keeps its direction" was too
+  strong: H3 goes from -2.0 to +0.5 pp (`16_review_and_proposed_experiment.md`).
+- *Scene count.* 104, not 105, test-split scenes qualify under the final rule (DECISIONS.md, 24 Nov).
+- *Study 1 text lists.* 25 of 60 houses have a wrong "inside" statement; 24 of them come from the ordering error.
+- *Wording.* Decks v1-v4, the academic deck and reports 12, 14, 15 and 18 say that relations are "not used", "not read" or
+  "ignored". The tests show no reliable evidence of a benefit, not equivalence. "57.8% landed beside the wrong part" is also
+  loose: of those 208 errors, 137 fit another part, 44 fit only the house body and 27 are between edits. The academic deck also
+  left out the overlap and text-list limitations and one Graph-of-Mark dataset (VQAv1). The storyline deck replaces these decks.
+
 ## 2026-11-23 (later 5) — Claude (OpenResearch agent): academic version of the deck
 
 - Owner asked for an academic slide deck (academic-pptx skill). The skill requires outline approval for decks over
