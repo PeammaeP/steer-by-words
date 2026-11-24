@@ -8,7 +8,7 @@ Add an entry for every change to code, configs or decisions: date, who, what, wh
   (Strict placement accuracy). Create a page that combines the experimental setup and dataset."
 - **Deck:** old slide 10 is now slide 10 (datasets, edits, the inputs of each experiment, calls, model, source of the structure,
   analysis; figure F15) and slide 11 (strict placement accuracy, with the inside and between rules and the error classes). 18 main
-  slides, 30 in all; cues 13.2 min. The owner's slide 10 script is split between the two; the added sentences are marked in the
+  slides, 30 in all; cues 13.3 min. The owner's slide 10 script is split between the two; the added sentences are marked in the
   README and the script file.
 - **Now stated on slides, from the pre-registrations:** the five experiments use two edit sets; names and boxes come from dataset
   annotations; houses and scenes have different input formats, so effects are compared within a dataset only (also on the
