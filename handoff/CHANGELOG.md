@@ -2,6 +2,20 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-24 (later) — Claude (OpenResearch agent): experimental-setup page in the storyline deck
+
+- Owner: "I think it lacks the experimental setup; it should be the full page that is separate from the evaluation metrics
+  (Strict placement accuracy). Create a page that combines the experimental setup and dataset."
+- **Deck:** old slide 10 is now slide 10 (datasets, edits, the inputs of each experiment, calls, model, source of the structure,
+  analysis; figure F15) and slide 11 (strict placement accuracy, with the inside and between rules and the error classes). 18 main
+  slides, 30 in all; cues 13.2 min. The owner's slide 10 script is split between the two; the added sentences are marked in the
+  README and the script file.
+- **Now stated on slides, from the pre-registrations:** the five experiments use two edit sets; names and boxes come from dataset
+  annotations; houses and scenes have different input formats, so effects are compared within a dataset only (also on the
+  names slide). A11 now says that the GPU was shared with other jobs.
+- **Checks:** every fact on the page recomputed from the datasets, configs and raw rows (`verify_setup_facts.py`, no differences);
+  earlier checks rerun; pptx validation; all 30 slides rendered and viewed. No run, config, harness file or result changed.
+
 ## 2026-11-24 — Claude (OpenResearch agent): storyline deck from the owner's brief; corrections found while checking it
 
 - Owner sent a slide-by-slide brief (titles, on-slide copy, speaker scripts, figure briefs, guardrails). It is saved word for
