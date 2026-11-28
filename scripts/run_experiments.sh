@@ -9,7 +9,7 @@ R="uv run --locked python -I"
 SPG="$(pwd)/data/SketchX-PRIS-Dataset/Perceptual Grouping/house.ndjson"
 ts() { date -u +%FT%TZ; }
 step() { echo "== $* $(ts)"; "$@"; rc=$?; echo "   exit=$rc"; return $rc; }
-one() { local f=("$1"/*.jsonl); [ ${#f[@]} -eq 1 ] || { echo "STOP: expected one .jsonl in $1"; exit 3; }; echo "${f[0]}"; }
+one() { local f; shopt -s nullglob; f=("$1"/*.jsonl); shopt -u nullglob; [ ${#f[@]} -eq 1 ] || { echo "STOP: expected exactly one .jsonl in $1, found ${#f[@]}" >&2; exit 3; }; echo "${f[0]}"; }
 probe_ok() {  # $1 = calls log, $2 = expected calls: thinking must be off and prompts within the context window
   python3 - "$1" "$2" <<'PY'
 import json, sys

@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT="${1:-runs/reanalysis}"
 R="uv run --locked python -I"
-one() { local f=("$1"/*.jsonl); [ ${#f[@]} -eq 1 ] || { echo "expected one .jsonl in $1" >&2; exit 3; }; echo "${f[0]}"; }
+one() { local f; shopt -s nullglob; f=("$1"/*.jsonl); shopt -u nullglob; [ ${#f[@]} -eq 1 ] || { echo "expected exactly one .jsonl in $1, found ${#f[@]}" >&2; exit 3; }; echo "${f[0]}"; }
 $R tools/analyze_study1.py --primary q8_0 --out "$OUT/study1" "$(one runs/rtx5080/study1/q8_0)" "$(one runs/rtx5080/study1/q4_K_M)" > /dev/null
 $R tools/analyze_graphcheck.py --out "$OUT/stage1" "$(one runs/stage1_graph/q8_0)" > /dev/null
 $R tools/analyze_study2.py --out "$OUT/study2" "$(one runs/study2/test)" > /dev/null
