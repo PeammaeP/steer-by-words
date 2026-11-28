@@ -2,6 +2,27 @@
 
 Add an entry for every change to code, configs or decisions: date, who, what, why, and the checks run after it.
 
+## 2026-11-28 — Claude (OpenResearch agent): final report draft and reproducibility package (not pushed)
+
+- Owner asked for the report and the reproducible code on GitHub, following the course instruction (report with code
+  and run instructions; due 2 Dec 2026 via Slack).
+- **Repository (local commits only; nothing pushed):** `README.md` (overview, results table generated from `results/`,
+  run instructions), `results/` (aggregate analysis outputs and `extras.json`), `tools/report_extras.py` (post hoc
+  numbers used in the report, recomputed from `runs/`), `tools/compare_results.py`, `scripts/` (`check_offline.sh`,
+  `serve_ollama.sh`, `run_experiments.sh` adapted from the queues that ran, `reanalyze.sh`), `report/` (LaTeX draft,
+  figure and table generator reading `results/`; dataset images excluded), status notes in `START_HERE.md` and
+  `AGENTS.md`, SketchyScene extraction steps in `data/README.md`. No run, config, harness file or result changed.
+- **Checks on fresh clones:** without data, 51 tests pass (11 skipped) and dataset steps skip cleanly; with the datasets,
+  51 tests pass, the self-check catches all 6 planted faults, `harness/logs` reproduce byte for byte, and every dry run
+  completes (about 2 min); `scripts/reanalyze.sh` on the original run logs reproduces all five analysis files and
+  `extras.json` exactly; the report generator reproduces `tables.tex` byte for byte from `results/`.
+- **New sensitivity check (post hoc, in the report's appendix):** with one Holm correction across all 12 confirmatory
+  tests, H1, H1s and H2s stay below .05; G-A (JSON graph, houses) does not (p = .087).
+- **Note:** the overlap-check range covers 19 input runs (18 distinct inputs; Stage 4 re-ran Study 2's S1); "18 inputs"
+  in the slides refers to distinct inputs; the 12-24% range is unchanged.
+- **Not done:** the report was not compiled here (no LaTeX engine on this machine; downloading one was not permitted);
+  pushing waits for the owner (authorship of the 41 local commits, repository visibility, licence).
+
 ## 2026-11-24 (later) — Claude (OpenResearch agent): experimental-setup page in the storyline deck
 
 - Owner: "I think it lacks the experimental setup; it should be the full page that is separate from the evaluation metrics
