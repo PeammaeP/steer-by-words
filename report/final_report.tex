@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=6.75in,textheight=9.55in,headsep=0pt,footskip=0.35in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\parskip}{3pt}
+
+% ---------------------------------------------------------------------------------------------------------------------
+% DRAFT SWITCH. This draft was prepared with AI assistance (see Section 10). Before submitting: revise the text in your
+% own words, act on every red "Author" note, then change \drafttrue to \draftfalse. The notes and the banner disappear.
+\newif\ifdraft
+\drafttrue
+\newcommand{\authornote}[1]{\ifdraft{\color{red!75!black}\textbf{[Author: #1]}}\fi}
+% Example images come from the SPG and SketchyScene datasets; they are not in the public code repository. When a file is
+% missing the document still compiles and shows a labelled box instead of the image.
+\newcommand{\exampleimg}[2]{\IfFileExists{#2}{\includegraphics[width=#1]{#2}}{\fbox{\parbox[c][#1][c]{#1}{\centering\scriptsize
+  dataset image not included\\(see data licences)}}}}
+% ---------------------------------------------------------------------------------------------------------------------
+
+\title{\textbf{Steer by Words: Do Semantic Labels and Spatial Relations Help a Vision--Language Model Place Sketch Edits?}\\[4pt]
+\large Final report, I665E Human--AI Interaction Exercise II (E), JAIST}
+\author{THABUA, Mahannop (s2610419)\\ Japan Advanced Institute of Science and Technology}
+\date{December 2026\\[3pt] \small Code, run instructions and stored results: \url{https://github.com/PeammaeP/steer-by-words}}
+
+\begin{document}
+\maketitle
+
+\ifdraft
+\begin{center}\fcolorbox{red!70!black}{red!4}{\parbox{0.94\linewidth}{\small\textbf{Draft prepared with AI assistance.}
+The course asks you to write this report yourself and to state what you did. Revise every section in your own words,
+check the red notes (especially Sections 2, 9 and 10), make sure the repository link works for the instructor, then set
+\texttt{\textbackslash draftfalse} at the top of the file.}}\end{center}
+\fi
+
+\begin{abstract}
+Conversational sketching systems such as SketchAgent let a person say where a new element should go---``draw a cloud
+to the right of the window''---but the model must turn that phrase into stroke coordinates. In this project I asked
+whether making the sketch's structure explicit in the model's input helps: meaningful names for parts and objects, their
+bounding boxes, and the spatial relations between them. I built an evaluation system around Qwen3-VL-8B-Instruct
+(zero-shot, run locally) that changes only the input representation and scores every new stroke with a strict geometric
+rule, and ran five pre-registered experiments (8,640 scored model calls) on 60 house sketches and 100 multi-object
+scenes. Correct names improved placement in both datasets (+10.8 and +15.5 percentage points), and shuffled names
+removed the gain. None of the relation formats tested---a text list, a JSON scene graph, a graph drawn on the canvas or a
+compact graph---gave a reliable additional gain; full JSON scene graphs lowered accuracy ($-$6.9 and $-$8.0 points), and
+true relations did not reliably outperform inverted ones. For human--AI interaction, providing information is not the
+same as making it usable: a representation should be evaluated in the action it is meant to support.
+\end{abstract}
+
+% =====================================================================================================================
+\section{Introduction}
+
+Drawing with an AI partner is one of the themes of this course. In SketchAgent \citep{vinker2025sketchagent}, a
+multimodal language model draws a sketch as a sequence of strokes on a $50\times50$ coordinate grid and can edit it in
+a chat: the user asks for a change in words and the model answers with new strokes. Words are a natural way to steer
+such a system, but a request like ``add a cloud right of the window'' does not contain coordinates. To carry it out, the
+model has to find the window in the existing sketch, interpret ``right of'', and produce coordinates that satisfy it.
+I use these three steps only as a way to describe the task; they are not a claim about what happens inside the model.
+
+Work on visual question answering suggests that explicit structure can help models with spatial questions: reasoning
+about reference objects \citep{liao2024reasoning}, marks drawn on the image \citep{yang2023som}, and scene graphs drawn
+as visual prompts \citep{frisoni2026gom}. Scene graphs, objects with typed relations between them \citep{chang2021sgsurvey},
+are a standard way to make such structure explicit. Whether these benefits carry over to \emph{generating new geometry}
+in a sketch is an open question, and it matters for interface design: if a drawing tool keeps a structured model of the
+user's sketch, it has to decide what to show the model.
+
+I studied three questions, fixed before the experiments (Section~\ref{sec:method}):
+\begin{itemize}
+\item \textbf{RQ1, semantic grounding.} Do correct names for parts and objects improve placement? (Hypothesis H1: yes.)
+\item \textbf{RQ2, relational grounding.} Do explicit spatial relations add value beyond names? (H2: yes.)
+\item \textbf{RQ3, referential ambiguity.} Do relations help more when several objects share a name, for example
+``the tree that is left of the person''? (H3: yes.)
+\end{itemize}
+Across all three I also asked whether the \emph{correctness} of the information matters, by comparing correct inputs
+with corrupted ones in the same format: shuffled names and inverted relations.
+
+The main findings are that correct names help in both datasets, that none of the tested relation formats gives a
+reliable additional gain, and that full JSON scene graphs lower placement accuracy. The project contributes (i) an
+open, reproducible evaluation system for language-driven sketch edits with interchangeable input representations and a
+strict placement metric whose chance level was measured; (ii) five pre-registered experiments with corrupted-content
+controls; and (iii) evidence that, for this model, the availability of structured information does not guarantee that
+it is used.
+
+% =====================================================================================================================
+\section{What I did in this course}
+\label{sec:timeline}
+
+Table~\ref{tab:timeline} lists the course activities and the work I did for each. The project was individual; I had
+no team members. Section~\ref{sec:contrib} states what I did myself and how AI tools were used.
+\authornote{check the dates and add anything missing, for example lectures or feedback you want to mention.}
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Course activities and project work} (2026).}
+\label{tab:timeline}
+\begin{tabular}{p{2.1cm}p{14.4cm}}
+\toprule
+Date & Activity \\
+\midrule
+14 Oct & Course introduction; theme ``AI for Drawing''. \\
+21 Oct & Comparison of three papers: SketchAgent (CVPR 2025), SketchFlex (CHI 2025) and GapFill (CHI 2026). \\
+28 Oct & Three project proposals on steering a co-sketching AI: by words, by drawing, and by timing. \\
+4 Nov & Final proposal, ``Steer by Words''. Feedback from Prof.\ Xie: build no new application; use datasets. \\
+7--13 Nov & Evaluation system built and checked with mock models (Section~\ref{sec:impl}); Progress 1 slides (9 Nov). \\
+13--14 Nov & Decisions: one open model (no commercial API), the strict scoring rule, an 8-bit vs 4-bit comparison. \\
+16--17 Nov & Pilot gate (GO) and Study 1 on the GPU. Progress 2 presentation of Study 1 on 18 Nov. \\
+19--22 Nov & Follow-up experiments, each pre-registered: JSON scene graph (Stage 1); complex scenes with repeated
+objects (Study 2, the direction Prof.\ Xie suggested); graph drawn on the canvas (Stage 3); compact graph and
+length control (Stage 4). On 21 Nov, after Prof.\ Xie's advice, no human rating of the outputs was added. \\
+23--25 Nov & Results frozen; final presentation on 25 Nov. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================================================================
+\section{Related work}
+
+\textbf{Language-driven sketching.} SketchAgent \citep{vinker2025sketchagent} prompts a multimodal model to draw
+stroke by stroke on a grid and to edit sketches in a chat; it already tags strokes with semantic labels. My neutral-ID
+condition is therefore an ablation of that idea, not a reproduction of the published system. \citet{du2026parts}
+fine-tune a Qwen3-VL model to sketch one labelled part at a time. Neither work tests what the part labels contribute to
+where an edit lands.
+
+\textbf{Explicit structure for spatial understanding.} Reasoning paths through reference objects improve quantitative
+spatial question answering \citep{liao2024reasoning}. Set-of-Mark prompting marks image regions so that a model can refer
+to them \citep{yang2023som}, and Graph-of-Mark draws a scene graph over the image, reporting gains of up to 11 points on
+question answering and localization with open models \citep{frisoni2026gom}. These studies measure answers about
+images; my task asks the model to produce new geometry.
+
+\textbf{Data.} The houses come from the SPG perceptual-grouping dataset \citep{li2019spg}, in which every stroke carries a
+part label, and the scenes from SketchyScene \citep{zou2018sketchyscene}, which provides instance masks.
+
+% =====================================================================================================================
+\section{System and method}
+\label{sec:method}
+
+\subsection{Task and pipeline}
+
+Figure~\ref{fig:pipeline} shows the system. One \emph{edit} is an existing sketch plus a request to add one object
+(a flower, star, ball, cloud or bird) at a place defined relative to a named target. The input follows SketchAgent's
+chat edit: its system prompt and first prompt, the existing sketch as the model's own previous answer, then the canvas
+image and the request, for example ``Please add a cloud right of the window to the existing sketch of house.'' The model
+answers with new strokes as grid points. The answer is parsed, the bounding box of the added strokes is computed, and the
+scoring rule decides whether the edit is correct.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize, node distance=3.5mm,
+  box/.style={draw=black!35, rounded corners=1.5pt, align=center, inner sep=3pt, text width=#1},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!65}]
+\node[box=2.55cm] (in) {\textbf{Sketch + request}\\[2pt]\exampleimg{2.0cm}{figs/report/examples/pipeline_input.png}\\[1pt]``a cloud right of the window''};
+\node[box=3.0cm, right=of in] (rep) {\textbf{Input representation}\\(one per condition)\\[3pt] neutral IDs\\ names\\ names + boxes\\ relations: text list, JSON\\ graph, drawn graph, compact\\ corrupted controls\\ length-matched filler};
+\node[box=2.45cm, right=of rep] (mod) {\textbf{Qwen3-VL-8B-Instruct}\\[3pt] run locally (Ollama)\\ zero-shot\\ greedy decoding\\ fixed seed};
+\node[box=2.55cm, right=of mod] (out) {\textbf{New strokes}\\[2pt]\exampleimg{2.0cm}{figs/report/examples/pipeline_out_C1.png}\\[1pt]grid points (real output)};
+\node[box=2.35cm, right=of out] (sc) {\textbf{Strict placement rule}\\[3pt] correct\\ wrong part / instance / object\\ wrong direction\\ no output};
+\draw[arr] (in) -- (rep); \draw[arr] (rep) -- (mod); \draw[arr] (mod) -- (out); \draw[arr] (out) -- (sc);
+\end{tikzpicture}
+\caption{\textbf{The evaluation system.} Within each comparison the sketch, the request, the prompt template, the
+model and the decoding stay fixed; only the input representation changes. The images show SPG house 750 and the model's
+real answer under the names input.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Input representations and experiments}
+
+I distinguish three kinds of information: \emph{semantic} (what an object is: a stroke tagged \texttt{<id>window</id>}
+instead of \texttt{<id>stroke 4</id>}), \emph{spatial} (where it is: a bounding box $[x_{\min},y_{\min},x_{\max},y_{\max}]$)
+and \emph{relational} (how objects relate, for example ``window left of door''). Relations are computed from the boxes by
+a fixed rule: ``inside'' if one box contains the other's centre, otherwise the dominant direction between the centres.
+Names and boxes come from the datasets' annotations, not from a detector, so the study asks whether correct structure
+helps when it is given, not whether it can be obtained.
+
+Table~\ref{tab:experiments} lists the five experiments. Each compares inputs on the same edits, and every edit is run
+under every input of its experiment, so all comparisons are paired. Corrupted controls keep the format and change the
+content: shuffled names permute the labels among the objects, and inverted relations reverse every relation
+(left$\leftrightarrow$right, above$\leftrightarrow$below, ``A inside B''$\rightarrow$``B inside A''), so that every
+stated relation is false. The length-matched filler lists the same object pairs as the full scene graph with the
+relation replaced by ``and''. Appendix Figure~\ref{fig:formats} shows the JSON and drawn versions for one house.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{The five experiments.} ``+'' means added to the names input of the same experiment. Study 1, Stage 1
+and Stage 3 use the same 360 house edits; Study 2 and Stage 4 use the same 400 scene edits.}
+\label{tab:experiments}
+\begin{tabular}{p{1.35cm}p{2.3cm}p{9.3cm}r}
+\toprule
+Experiment & Data & Inputs compared on the same edits & Calls \\
+\midrule
+Study 1 & 360 house edits & C0 neutral tags; C1 part names; C2 names + text list of relations; C3 shuffled names
+(8-bit primary; 4-bit exploratory) & 2,880 \\
+Stage 1 & same houses & GN names + boxes (JSON nodes); GE + true relations (JSON edges); GR + inverted relations & 1,080 \\
+Study 2 & 400 scene edits & S0 neutral IDs; S1 names; S2 + true scene graph; S3 shuffled names; S4 + inverted graph
+(every input lists the object boxes) & 2,000 \\
+Stage 3 & same houses & V0 boxes drawn on the canvas; V1 + true relation arrows; V2 + inverted arrows (strokes also
+named) & 1,080 \\
+Stage 4 & same scenes & S1 names (run again); L1 + compact true graph (only the relations the request needs); L2 + compact
+inverted graph; L3 + length-matched filler & 1,600 \\
+\midrule
+\multicolumn{3}{r}{Total scored model calls} & 8,640 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data and edits}
+
+\textbf{Houses.} The house category of SPG has 800 sketches. 120 qualify (all four parts present; one door and one
+window), and a seeded split gave 50 pilot, 60 test and 10 spare houses. Each test house gets six edits relative to its
+door or window (the door in 30 houses, the window in 30): left of, right of, above, below and inside the target, and
+between the door and the window. That gives 360 edits. The model sees the canvas image and the strokes as grid points.
+
+\textbf{Scenes.} SketchyScene's 7,265 scenes were pooled over its splits, since nothing is trained. 1,079 qualify
+(4--12 objects, at least two targets with a unique name and two whose name is repeated but can be singled out by a
+relation to a uniquely named object). A seeded order gave 50 pilot and 100 test scenes, with 6--12 objects (median 11).
+Each test scene gets two unique-target and two repeated-target edits, with the relation left of, right of, above or
+below: 400 edits. A repeated-target request names the target through a relation, for example ``a cloud right of the
+tree that is left of the person''. The model sees the canvas image and a list of the objects with their boxes; scenes
+have no labelled strokes.
+
+\subsection{Strict placement accuracy}
+\label{sec:metric}
+
+For a directional request such as ``right of A'', with $B$ the box of the added strokes and $c(\cdot)$ a box centre, an
+edit is correct only if three conditions hold:
+\begin{equation}
+\underbrace{c_x(B) > c_x(A)}_{\text{(i) direction}}\;\wedge\;
+\underbrace{B_{x_{\min}} - A_{x_{\max}} \le k\,w(A)}_{\text{(ii) proximity}}\;\wedge\;
+\underbrace{[B_{y_{\min}}, B_{y_{\max}}] \cap [A_{y_{\min}}, A_{y_{\max}}] \neq \emptyset}_{\text{(iii) perpendicular-axis overlap}}
+\label{eq:rule}
+\end{equation}
+with $k=1$ (the gap may be at most the target's width), and analogously for the other directions (Figure~\ref{fig:rule}).
+``Inside'' requires $c(B)$ within $A$; ``between'' requires $c(B)$ in the gap between the door and the window. A failed
+edit is classified as \emph{wrong part}, \emph{wrong instance} or \emph{wrong object} (the relation holds for another
+part, another object of the same category, or an object of another category), \emph{wrong direction} (it holds for
+nothing), or \emph{no output} (nothing parseable). Accuracy is the percentage of edits judged correct.
+
+Without condition (iii), a mark far above or below the target passes. I checked the rule's chance level with random
+$3\times3$ marks on the 360 house edits: averaged over 2,000 draws per edit, 23.8\% pass a one-axis rule and 9.2\% pass
+the strict rule (one draw: 22.5\% and 7.8\%). The rule is automatic; no human rated the outputs.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figs/fig_perp_rule.pdf}
+\caption{\textbf{The strict rule for ``B right of A''.} (a) Correct: conditions (i)--(iii) of Eq.~\eqref{eq:rule} hold.
+(b) Wrong side. (c) Too far: the gap exceeds $k$ times A's width. (d) Close and on the right side, but outside A's
+vertical span. Box positions are illustrative; each panel's verdict is computed with the scoring code.}
+\label{fig:rule}
+\end{figure}
+
+\subsection{Model, pre-registration and analysis}
+
+The model was Qwen3-VL-8B-Instruct \citep{qwen2025qwen3vl} in 8-bit precision (q8\_0), served by Ollama 0.40.16 on one
+NVIDIA GB10 machine, with greedy decoding (temperature 0, top-$k$ 1, fixed seed), a 16,384-token context and one
+request at a time. The output limit was 3,000 tokens in Study 1 and 4,096 afterwards. Study 1 was also run with a 4-bit
+version (q4\_K\_M) as an exploratory check.
+
+Before each experiment's first model call, its hypotheses, inputs and tests were committed to the project repository.
+These are internal records, not an external registry, and the later plans were written knowing the earlier results.
+Study 1 and Study 2 began with a go/no-go pilot on 50 edits that checked the output format, copying of the example,
+and accuracy above chance for the neutral or the names input. Both passed (neutral 11/50, names 20/50 for the houses;
+17/50 and 20/50 for the scenes).
+
+Each confirmatory test is an exact two-sided McNemar test on paired edits \citep{mcnemar1947}, with Holm's correction
+\citep{holm1979} within each experiment; a hypothesis is supported if the adjusted $p<.05$ in the predicted direction.
+H3 uses a within-scene permutation test (20,000 permutations). Every difference is reported in percentage points (pp)
+with a 95\% interval from a cluster bootstrap over houses or scenes (10,000 draws), because edits of the same sketch
+are not independent. Only complete runs were analysed, once; no edit, sketch or run was dropped.
+
+\subsection{Implementation}
+\label{sec:impl}
+
+The system is written in Python (Table~\ref{tab:code}). Every run is defined by one committed JSON config (model
+digest, decoding, inputs, output folder and gate); the run scripts read nothing else. Input builders are checked by
+unit tests: inputs of a comparison must differ only in the intended block, true relations must all be true and inverted
+ones all false. Before any model ran, a self-check with mock models had to catch six deliberately planted faults, such
+as a flipped left/right rule or leaked names. Pilot gates stop a study automatically when the model fails the format or
+chance checks.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Main parts of the code} (repository \url{https://github.com/PeammaeP/steer-by-words}).}
+\label{tab:code}
+\begin{tabular}{p{4.4cm}p{12.0cm}}
+\toprule
+File & Role \\
+\midrule
+\texttt{harness/build.py}, \texttt{spg.py} & House data, the four Study 1 inputs, SketchAgent's canvas and message format \\
+\texttt{harness/scenes.py} & Scene selection, edits and the five Study 2 inputs \\
+\texttt{harness/graph\_inputs.py}, \texttt{visual\_graph.py}, \texttt{lean.py} & JSON graphs, graphs drawn on the canvas, compact graphs and filler (Stages 1, 3, 4) \\
+\texttt{harness/sketchagent\_prompts.py} & SketchAgent's prompts, copied verbatim (MIT licence) \\
+\texttt{harness/ollama\_backend.py} & Model client: digest check, fixed decoding, call log \\
+\texttt{harness/score.py} & Parser and the strict placement rule \\
+\texttt{harness/run\_*.py}, \texttt{config/} & Config-driven runs with gates \\
+\texttt{tools/analyze\_*.py}, \texttt{tools/report\_extras.py} & Pre-registered analyses; descriptive numbers used in this report \\
+\texttt{scripts/} & Offline checks, the full run queue, and re-analysis that compares with the stored results \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================================================================
+\section{Results}
+
+All 8,640 calls produced scored rows (no cache reuse). Model time was about 74 hours. Full tables are in
+Appendix~\ref{app:tables}; Figure~\ref{fig:forest} summarizes every comparison.
+
+\subsection{RQ1: correct names improve placement}
+
+Correct names raised strict placement accuracy from 26.7\% to 37.5\% in the houses (+10.8 pp [5.0, 16.4], Holm
+$p<.001$) and from 28.2\% to 43.8\% in the scenes (+15.5 pp [10.0, 20.8], Holm $p<.001$) (Figure~\ref{fig:names}).
+Shuffled names fell back to the neutral level (25.3\% and 26.8\%), so correct names beat shuffled ones by 12.2 pp
+[7.2, 17.2] and 17.0 pp [12.0, 22.0]. In the houses the gain came with fewer wrong-part errors (208 to 177 of 360;
+$-8.6$ pp [$-14.4$, $-2.8$]). H1 is supported in both datasets (Tables~\ref{tab:study1} and~\ref{tab:study2}; Appendix Figure~\ref{fig:examples}
+shows edits that names fixed and broke). Because the two datasets give the model different
+inputs (strokes vs boxes), I compare effects within a dataset, not between them.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figs/report/fig_names.pdf}\hfill
+\begin{minipage}[b]{0.47\linewidth}
+\caption{\textbf{Correct names improve placement in both datasets; shuffled names do not.} Strict placement accuracy
+(\%) with 95\% cluster-bootstrap intervals. Brackets show the paired difference between names and neutral IDs
+(Holm $p<.001$ in both datasets). Single greedy run per input.}
+\label{fig:names}
+\end{minipage}
+\end{figure}
+
+\subsection{RQ2: relations give no reliable additional gain}
+
+No relation format improved accuracy over its no-relation control (Figure~\ref{fig:forest}a). The text list in Study 1
+changed accuracy by $-2.8$ pp [$-8.3$, 2.8] (Holm $p=.34$), drawn arrows by +0.8 pp [$-5.8$, 7.5] ($p=.85$), and the
+compact graph on repeated targets by +4.0 pp [$-3.0$, 11.0] ($p=.68$). Full JSON scene graphs \emph{lowered} accuracy:
+$-6.9$ pp [$-11.7$, $-2.2$] in the houses (Holm $p=.019$) and $-8.0$ pp [$-13.2$, $-2.8$] in the scenes (Holm $p=.009$).
+H2 is not supported (Tables~\ref{tab:graphs} and~\ref{tab:tests}). The intervals still allow small benefits of some formats (up to about +11 pp for the compact
+graph), so these results are no reliable evidence of a gain, not evidence that relations can never help.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figs/report/fig_forest.pdf}
+\caption{\textbf{Names help; the tested relations add nothing reliable, and the correctness of relations shows no
+reliable effect.} Paired differences with 95\% cluster-bootstrap intervals. (a) Each row compares an input with its own
+control, so rows are not a ranking on a common baseline. (b) Correct minus corrupted content in the same format. Filled
+marker: $p<.05$; hollow: not significant. $p$ is Holm-adjusted within the experiment, except \ddag{} (pre-registered
+checks, uncorrected). * Repeated-target edits only ($n=200$). \dag{} Study 1's text lists contained a physically wrong
+``inside'' statement in 25 of 60 houses (Section~\ref{sec:limits}).}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Does the correctness of the information matter?}
+
+For names, yes (above). For relations, true and inverted versions did not differ reliably in any format
+(Figure~\ref{fig:forest}b): JSON graph +2.5 pp [$-1.7$, 6.7] in the houses (Holm $p=.35$) and $-3.0$ pp [$-7.2$, 1.2] in
+the scenes (uncorrected $p=.26$), drawn arrows $-3.6$ pp [$-9.2$, 1.9] ($p=.47$), compact graph +2.5 pp [$-4.0$, 9.0]
+($p=.68$). Using placement accuracy, there is therefore no reliable behavioural evidence that the model made use of
+correct relations. This does not show that the model ignores them; it may process them in ways this outcome does not
+capture.
+
+\subsection{RQ3: repeated objects}
+
+The pre-registered interaction was not supported: the change from adding the full graph did not differ between
+repeated and unique targets ($-2.0$ pp [$-12.5$, 8.5], permutation $p=.78$). On repeated targets the full graph lowered
+correct placement from 34.0\% to 25.0\% and raised wrong-instance errors (an edit placed by another object of the same
+name) from 9.0\% to 16.5\% (+7.5 pp [2.5, 12.5]; secondary test, uncorrected $p=.011$). Figure~\ref{fig:repeated} shows
+the first such edit in edit-ID order; in 9 of the 200 repeated-target edits the names input was correct and the full
+graph went to a wrong instance, and in 2 it was the other way round.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[b]{0.25\linewidth}\centering\exampleimg{\linewidth}{figs/report/examples/scene_S1.png}\\[1pt]
+{\small (a) Names: correct}\end{minipage}\hfill
+\begin{minipage}[b]{0.25\linewidth}\centering\exampleimg{\linewidth}{figs/report/examples/scene_S2.png}\\[1pt]
+{\small (b) Names + full graph: wrong instance}\end{minipage}\hfill
+\begin{minipage}[b]{0.485\linewidth}\centering\includegraphics{figs/report/fig_repeated.pdf}\\[1pt]
+{\small (c) Repeated-target edits ($n=200$)}\end{minipage}
+\caption{\textbf{A full scene graph does not resolve repeated-object references.} Request: ``Please add a cloud right
+of the tree that is left of the person to the existing sketch of the scene.'' Green box: the target tree; orange: other
+trees; grey: the person; blue and amber strokes: the model's real answers. Boxes were added for this figure. Scene from
+SketchyScene \citep{zou2018sketchyscene}, CC BY-NC-SA 3.0.}
+\label{fig:repeated}
+\end{figure}
+
+\subsection{Stage 4: graph size and prompt length}
+
+Stage 4 asked whether the full-graph decrease came from graph size or from added length (Figure~\ref{fig:stage4}a).
+A compact graph holding only the relations a request needs did not help on repeated targets (+4.0 pp [$-3.0$, 11.0],
+Holm $p=.68$), its true and inverted versions did not differ (+2.5 pp [$-4.0$, 9.0], $p=.68$), and a filler of the
+same length as the full graph without any relation changed accuracy by $-4.8$ pp [$-9.8$, 0.2] ($p=.25$; under a stricter
+secondary scoring, $-7.5$ pp [$-12.0$, $-3.2$]). The filler added 96\% as many prompt tokens as the full graph (682 vs
+707 on average). None of the three hypotheses was supported (Table~\ref{tab:stage4}), and the cause of the full-graph decrease remains open.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figs/report/fig_stage4_flips.pdf}
+\caption{\textbf{(a) Stage 4:} accuracy with 95\% cluster-bootstrap intervals for the names input, the compact true and
+inverted graphs, and the length-matched filler. \textbf{(b) Run-to-run variation:} the share of edits whose success
+changes between two runs of the same input (Study 2's names input, run again in Stage 4 about two days later) and
+between true and inverted relations in each experiment.}
+\label{fig:stage4}
+\end{figure}
+
+\subsection{Run-to-run variation}
+
+Identical inputs run twice (same input hash for all 400 edits) gave 43.8\% and 41.8\% correct, but success changed on
+21.0\% of edits; only 34 of 400 answers were identical, and 274 of 400 fell in the same outcome class
+(Figure~\ref{fig:stage4}b). True versus inverted relations changed success on 20.3--28.6\% of edits, about as often
+as a plain re-run. Flip rates are therefore no evidence that relations change the outcome. Single answers vary even with
+greedy decoding; aggregate rates are much more stable.
+
+\subsection{Exploratory: 8-bit vs 4-bit}
+
+Pooled over Study 1's inputs, the 4-bit model scored 3.3 pp [0.2, 6.4] higher than the 8-bit model, with a similar names
+gain (+11.1 vs +10.8 pp). The 8-bit model hit the 3,000-token output limit 111 times against 50 for 4-bit, and a
+cut-off counts as no output, so the comparison is confounded by truncation and supports no general conclusion about
+quantization.
+
+% =====================================================================================================================
+\section{Discussion}
+
+\subsection{What this means for human--AI interaction}
+
+Meaningful identities are a usable piece of structure: when the model knows which strokes are the window, it places
+more edits by the window. Relations are a different matter. In four formats, adding true relations did not reliably
+improve placement, inverting them did not reliably hurt, and the largest graphs made placement worse. A designer who
+keeps a structured model of the user's sketch should not assume that passing more of it to the model improves the
+result; each representation should be tested in the action it is meant to support. Two interaction ideas follow, which
+I have not implemented or evaluated: let the user point at the intended object when a reference is ambiguous (``this
+tree''), and check the generated geometry against the request before the edit is committed.
+
+\subsection{Critical appraisal}
+
+I appraised the study along the lines of the scientific-critical-thinking guidance \citep{kassis2026skills}: unit of
+analysis, design, measurement, multiplicity and scope.
+
+\textbf{Strengths.} Every comparison is paired (same edits, one change at a time), with corrupted controls that keep the
+format. Hypotheses and tests were fixed before each run, pilot gates guarded the format, and all runs were analysed once
+and completely. The metric's chance level was measured. Intervals account for the clustering of edits within sketches.
+The names effect replicates across two datasets with different input formats.
+
+\textbf{Important concerns.}
+\begin{enumerate}
+\item \emph{Validity of the metric.} The rule is automatic and was not checked against human judgement. It also accepts
+edits drawn on top of the target: 12--24\% of successes in each input have their centre inside the target box. With
+those successes removed, the names gains become +8.9 and +13.0 pp and the JSON decreases $-9.2$ and $-8.8$ pp; every
+confirmatory contrast keeps its direction except the RQ3 interaction, which is near zero either way ($-2.0$ becomes
++0.5 pp). Consequence: the conclusions concern this rule; a rater study would show how it relates to what users mean.
+\item \emph{Overlapping samples.} Study 1, Stage 1 and Stage 3 reuse the same 360 house edits, and Study 2 and Stage 4
+the same 400 scene edits. The five experiments are not independent replications; the relation results rest on two
+samples of edits.
+\item \emph{Multiplicity across experiments.} Holm's correction was applied within each experiment, as pre-registered.
+Corrected once across all 12 confirmatory tests (Appendix Table~\ref{tab:holmall}), both names effects remain
+significant ($p<.01$) and so does the JSON decrease in the scenes ($p=.045$), but the JSON decrease in the houses does
+not ($p=.087$). The decrease is therefore well supported in the scenes and weaker in the houses.
+\item \emph{One model, one run.} All results come from one zero-shot model with SketchAgent's prompts, which were
+designed for another model. Single outcomes vary between runs (21\% of success outcomes changed when identical inputs
+were run again), so a second run would give somewhat different estimates: Study 2's names input scored 43.8\% and then
+41.8\%.
+\end{enumerate}
+
+\textbf{Minor concerns.} Study 1's text lists contained a wrong ``inside'' statement in 25 of 60 houses (24 of them
+from an ordering error in the relation code, fixed from Stage 1 on); in the 35 unaffected houses the text list changed
+accuracy by $-1.9$ pp, so the flaw does not explain the null result. The relation rule is coarse: in Study 2, 13 of 457
+``inside'' relations put a larger box inside a smaller one. The 4-bit comparison is confounded by truncation.
+
+\textbf{Overall.} For this model and these tasks, the evidence that correct names improve strict placement is strong
+(large, replicated across datasets, robust to the scoring checks). The evidence that full JSON graphs lower accuracy is
+moderate (significant in both datasets under the pre-registered correction, but weaker in the houses and of unknown
+cause). For relational content, the result is an absence of reliable evidence of a benefit, with intervals that cannot
+rule out small effects. Nothing here shows how people would experience these differences.
+
+% =====================================================================================================================
+\section{Limitations and future plan}
+\label{sec:limits}
+
+The main limitations are the ones above: one open model run zero-shot; an automatic placement rule without human
+validation, which accepts overlap with the target; edits generated from templates rather than written by people (the
+planned RQ4, with requests written by people, was not run); and no user study. I see four next steps.
+\begin{enumerate}
+\item \textbf{Other models and repeated runs:} test a larger Qwen3-VL model and a commercial model, and run each input
+more than once, to separate model effects from run-to-run variation.
+\item \textbf{Requests written by people (RQ4):} collect requests from people describing target placements, and a rater
+check of the scoring rule on a sample of outputs.
+\item \textbf{Why full graphs hurt:} vary graph size and the position of the relevant relation directly, and test
+targeted context selection.
+\item \textbf{Interaction study:} build the anchor-selection and geometry-check ideas above and test them with users,
+measuring task success and effort rather than placement alone.
+\end{enumerate}
+\authornote{add your own view of the future plan, for example how this connects to your main research.}
+
+% =====================================================================================================================
+\section{What I learned}
+
+\authornote{this section must be your own reflection; rewrite it in your words.}
+\begin{itemize}
+\item \textbf{Turning a system paper into a testable question.} Reading SketchAgent closely showed me that a convincing
+demo does not say which part of the input matters; a controlled comparison does.
+\item \textbf{Controls and metrics decide what a result means.} Corrupted inputs in the same format separated ``more
+information'' from ``correct information''. A lenient one-axis rule would have let 22.5\% of random marks pass, against
+7.8\% under the strict rule.
+\item \textbf{Statistics for paired, clustered data.} McNemar tests on paired edits, corrections for multiple tests, and
+intervals that respect the clustering of edits within sketches. A non-significant result is not evidence that two inputs
+are equivalent.
+\item \textbf{Language models are not deterministic in practice.} Even with greedy decoding, a fifth of single outcomes
+changed between two runs of identical inputs.
+\item \textbf{Null and negative results are findings.} Writing hypotheses down before each run kept me from rewriting
+them after seeing the data.
+\item \textbf{Working with AI agents in research.} AI agents made it possible to build and run five experiments in a few
+weeks, but their claims needed checking: several statements in earlier drafts and slides had to be corrected after
+recomputing them from the data, which is why every number here is traced to code.
+\end{itemize}
+
+% =====================================================================================================================
+\section{Reproducibility}
+
+The repository (\url{https://github.com/PeammaeP/steer-by-words}) contains the code, every run config, the
+pre-registrations and decision logs, and the stored analysis outputs (\texttt{results/}, aggregates only). The datasets
+are not included (SPG states no licence; SketchyScene is CC BY-NC-SA 3.0); \texttt{data/README.md} gives the download
+steps and checksums. The README explains how to run everything:
+\begin{itemize}
+\item \texttt{scripts/check\_offline.sh} (no GPU, about two minutes with the datasets): 51 unit tests, the self-check
+with six planted faults, and dry runs of every experiment against mock models.
+\item \texttt{scripts/run\_experiments.sh} with \texttt{scripts/serve\_ollama.sh}: all model runs with their gates
+(about 74 hours of model time).
+\item \texttt{scripts/reanalyze.sh}: recomputes every analysis from the run logs and compares it with \texttt{results/}.
+\end{itemize}
+On a fresh clone of the repository, the offline checks passed, and the re-analysis from the original run logs
+reproduced all five analysis files and the descriptive numbers exactly. The figures and tables of this report are
+generated from \texttt{results/} by \texttt{report/make\_report\_figures.py}. The raw run logs contain dataset-derived
+content and are not public; they are available from me on request.
+\authornote{confirm that the repository is pushed and that the instructor can open it (public, or private with access).}
+
+% =====================================================================================================================
+\section{Individual contribution and use of AI tools}
+\label{sec:contrib}
+
+This was an individual project. \authornote{check this account against what you did and correct it; the course asks
+you to state your own work in detail.}
+
+\textbf{What I did.} I chose the topic and the three papers to compare; prepared the three proposals and chose ``Steer
+by Words''; set the research questions and hypotheses; decided the model and the constraints (one open model, no
+commercial API), the strict scoring rule, the precision comparison, and the scope of each follow-up experiment (Stage 1,
+Study 2 on complex scenes following Prof.\ Xie's suggestion, Stage 3 and Stage 4); approved each pre-registration before
+it ran; decided not to add a human rating after Prof.\ Xie's advice; provided and supervised the GPU machine; reviewed the
+results; and prepared and gave the presentations.
+
+\textbf{How AI tools were used.} I used AI agents (Claude by Anthropic, in a Claude workspace and in OpenResearch
+\citep{openresearch}) as research assistants under my direction. They wrote most of the code, tests and configs; ran the
+experiment queues under the committed plans; ran the pre-registered analyses; and drafted documents, the slides and a
+first draft of this report, which I revised. The full record of decisions and changes is in \texttt{handoff/DECISIONS.md}
+and \texttt{handoff/CHANGELOG.md} in the repository.
+
+\section*{Acknowledgments}
+I thank Prof.\ Haoran Xie for the feedback that shaped this project. The datasets are SPG \citep{li2019spg} and
+SketchyScene \citep{zou2018sketchyscene}; the prompts and canvas format are from SketchAgent
+\citep{vinker2025sketchagent}. The experiments in this work were run with AI agents in OpenResearch~\citep{openresearch}.
+
+% =====================================================================================================================
+\begin{thebibliography}{20}
+
+\bibitem[Bai et al.(2025)]{qwen2025qwen3vl}
+S.~Bai, Y.~Cai, R.~Chen, et~al.
+Qwen3-VL technical report.
+arXiv:2511.21631, 2025.
+
+\bibitem[Chang et al.(2021)]{chang2021sgsurvey}
+X.~Chang, P.~Ren, P.~Xu, Z.~Li, X.~Chen, and A.~Hauptmann.
+A comprehensive survey of scene graphs: Generation and application.
+\emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 2021. doi:10.1109/TPAMI.2021.3137605.
+
+\bibitem[Du et al.(2026)]{du2026parts}
+X.~Du, R.~Xu, D.~Yunis, Y.~Vinker, and G.~Shakhnarovich.
+Teaching an agent to sketch one part at a time.
+arXiv:2603.19500, 2026.
+
+\bibitem[Frisoni et al.(2026)]{frisoni2026gom}
+G.~Frisoni, L.~Molfetta, M.~Buzzoni, and G.~Moro.
+Graph-of-Mark: Promote spatial reasoning in multimodal language models with graph-based visual prompting.
+In \emph{AAAI}, 40(36):30726--30734, 2026. doi:10.1609/aaai.v40i36.40329.
+
+\bibitem[Holm(1979)]{holm1979}
+S.~Holm.
+A simple sequentially rejective multiple test procedure.
+\emph{Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+
+\bibitem[Kassis et al.(2026)]{kassis2026skills}
+T.~Kassis, V.~Agarwal, Y.~He, D.~Patel, and A.~M. Brueckner.
+Scientific Agent Skills: A library of procedural knowledge for research agents.
+arXiv:2609.00065, 2026.
+
+\bibitem[Li et al.(2019)]{li2019spg}
+K.~Li, K.~Pang, Y.-Z. Song, T.~Xiang, T.~M. Hospedales, and H.~Zhang.
+Toward deep universal sketch perceptual grouper.
+\emph{IEEE Transactions on Image Processing}, 2019. doi:10.1109/TIP.2019.2895155.
+
+\bibitem[Liao et al.(2024)]{liao2024reasoning}
+Y.-H. Liao, R.~Mahmood, S.~Fidler, and D.~Acuna.
+Reasoning paths with reference objects elicit quantitative spatial reasoning in large vision-language models.
+In \emph{EMNLP}, pages 17028--17047, 2024. doi:10.18653/v1/2024.emnlp-main.947.
+
+\bibitem[McNemar(1947)]{mcnemar1947}
+Q.~McNemar.
+Note on the sampling error of the difference between correlated proportions or percentages.
+\emph{Psychometrika}, 12(2):153--157, 1947.
+
+\bibitem[alphaXiv(2026)]{openresearch}
+alphaXiv.
+OpenResearch: The local-first harness and workspace for research agents, 2026.
+\url{https://github.com/alphaXiv/OpenResearch}.
+
+\bibitem[Vinker et al.(2025)]{vinker2025sketchagent}
+Y.~Vinker, T.~Rott~Shaham, K.~Zheng, A.~Zhao, J.~E. Fan, and A.~Torralba.
+SketchAgent: Language-driven sequential sketch generation.
+In \emph{CVPR}, pages 23355--23368, 2025.
+
+\bibitem[Yang et al.(2023)]{yang2023som}
+J.~Yang, H.~Zhang, F.~Li, X.~Zou, C.~Li, and J.~Gao.
+Set-of-Mark prompting unleashes extraordinary visual grounding in GPT-4V.
+arXiv:2310.11441, 2023.
+
+\bibitem[Zou et al.(2018)]{zou2018sketchyscene}
+C.~Zou, Q.~Yu, R.~Du, H.~Mo, Y.-Z. Song, T.~Xiang, C.~Gao, B.~Chen, and H.~Zhang.
+SketchyScene: Richly-annotated scene sketches.
+In \emph{ECCV}, 2018. doi:10.1007/978-3-030-01267-0\_26.
+
+\end{thebibliography}
+
+% =====================================================================================================================
+\clearpage
+\appendix
+\section{Full results tables}
+\label{app:tables}
+
+Tables~\ref{tab:study1}--\ref{tab:holmall} are generated from the stored analysis files by
+\texttt{make\_report\_figures.py}; nothing in them is typed by hand.
+
+\input{figs/report/tables.tex}
+
+\section{Qualitative examples}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[t]{0.19\linewidth}\centering\exampleimg{\linewidth}{figs/report/examples/exA_C0.png}\\{\small Neutral tags:\\ wrong part}\end{minipage}\hfill
+\begin{minipage}[t]{0.19\linewidth}\centering\exampleimg{\linewidth}{figs/report/examples/exA_C1.png}\\{\small Names:\\ correct}\end{minipage}\hfill
+\begin{minipage}[t]{0.19\linewidth}\centering\exampleimg{\linewidth}{figs/report/examples/exA_C3.png}\\{\small Shuffled names:\\ wrong part}\end{minipage}\hfill
+\begin{minipage}[t]{0.19\linewidth}\centering\exampleimg{\linewidth}{figs/report/examples/exB_C0.png}\\{\small Neutral tags:\\ correct}\end{minipage}\hfill
+\begin{minipage}[t]{0.19\linewidth}\centering\exampleimg{\linewidth}{figs/report/examples/exB_C1.png}\\{\small Names:\\ wrong part}\end{minipage}
+\caption{\textbf{Names fix some edits and break others.} Left three: house 750, ``a cloud right of the window'', the
+first edit in ID order that names fixed from a wrong-part error. Right two: house 740, ``a cloud below the window'', the
+first edit that names broke. Black: the original sketch; coloured: the model's real strokes; green box: the named part.
+Over all 360 house edits, names turned 70 failures into correct placements and 31 correct placements into failures.
+Houses from SPG \citep{li2019spg}.}
+\label{fig:examples}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[c]{0.3\linewidth}\centering\exampleimg{\linewidth}{figs/report/examples/house750_V1_input.png}\end{minipage}\hfill
+\begin{minipage}[c]{0.66\linewidth}\small
+\textbf{The same structure in text (Stage 1, abbreviated):}
+\begin{verbatim}
+{"nodes": [{"id": "roof", "box": [10, 34, 39, 46]},
+           {"id": "body", "box": [10, 6, 41, 35]}, ...],
+ "edges": [["roof", "above", "body"], ...]}
+\end{verbatim}
+In Stage 3 the boxes and the relation arrows are drawn on the canvas instead (left: the real input for house 750 with
+true relations). Study 1's text list writes the same relations as phrases, for example ``roof above window''.
+\end{minipage}
+\caption{\textbf{Relation formats.} Text (JSON) and drawn versions of the same scene graph for house 750.}
+\label{fig:formats}
+\end{figure}
+
+\section{Pre-registration timeline and deviations}
+
+Plans were committed before each experiment's first model call (commit times in UTC): Study 1, plan dated 14 Nov and
+committed 16 Nov 02:47; Stage 1, 19 Nov 03:29; Study 2, 19 Nov 09:30; Stage 3, 19 Nov 18:10; Stage 4, 22 Nov 00:54.
+Logged deviations: the runs used a GB10 machine shared with other jobs instead of the planned RTX 5080; the output limit
+was raised to 4,096 tokens from Stage 1 on; SketchyScene's splits were pooled (only 104 test-split scenes qualify); the
+category ``people'' is shown as ``person''. Known issues (Study 1 text-list statements, the overlap accepted by the rule,
+coarse relations) are discussed in the critical appraisal.
+
+\end{document}

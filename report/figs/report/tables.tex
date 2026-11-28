@@ -1,0 +1,123 @@
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Study 1, SPG houses (360 edits per input).} Strict placement accuracy with 95\% cluster-bootstrap
+intervals (by house), failure counts, and the exploratory 4-bit run.}
+\label{tab:study1}
+\begin{tabular}{lrrrrr}
+\toprule
+Input & 8-bit accuracy \% [95\% CI] & Wrong part & Wrong direction & No output & 4-bit accuracy \% \\
+\midrule
+C0 neutral tags & 26.7 [21.7, 31.9] & 208 & 35 & 21 & 29.2 \\
+C1 part names & 37.5 [32.2, 43.1] & 177 & 27 & 21 & 40.3 \\
+C2 names + text relations & 34.7 [30.0, 39.4] & 181 & 26 & 28 & 41.7 \\
+C3 shuffled names & 25.3 [20.3, 30.6] & 209 & 35 & 25 & 26.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Study 2, SketchyScene (400 edits per input; 200 unique and 200 repeated targets).} Accuracy with 95\%
+cluster-bootstrap intervals (by scene) and failure counts. Every input lists the object boxes.}
+\label{tab:study2}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Input & Accuracy \% [95\% CI] & Unique & Repeated & Wrong instance & Wrong object & Wrong dir. & No output \\
+\midrule
+S0 neutral IDs & 28.2 [23.8, 33.0] & 33.0 & 23.5 & 30 & 165 & 76 & 16 \\
+S1 names & 43.8 [38.5, 49.0] & 53.5 & 34.0 & 18 & 123 & 56 & 28 \\
+S2 + true graph & 35.8 [31.5, 40.0] & 46.5 & 25.0 & 33 & 135 & 57 & 32 \\
+S3 shuffled names & 26.8 [22.8, 30.8] & 31.5 & 22.0 & 28 & 188 & 60 & 17 \\
+S4 + inverted graph & 38.8 [34.0, 43.5] & 50.5 & 27.0 & 26 & 142 & 51 & 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Stage 1 (graph as JSON text) and Stage 3 (graph drawn on the canvas), the same 360 house edits.}
+Every input also tags the strokes with part names. Accuracy with 95\% cluster-bootstrap intervals and failure counts.}
+\label{tab:graphs}
+\begin{tabular}{llrrrr}
+\toprule
+Stage & Input & Accuracy \% [95\% CI] & Wrong part & Wrong direction & No output \\
+\midrule
+1 & GN names + boxes & 46.1 [41.4, 51.1] & 153 & 18 & 23 \\
+1 & GE + true relations & 39.2 [34.2, 44.4] & 179 & 18 & 22 \\
+1 & GR + inverted relations & 36.7 [31.9, 41.4] & 183 & 20 & 25 \\
+\midrule
+3 & V0 boxes drawn & 45.6 [40.8, 50.3] & 144 & 35 & 17 \\
+3 & V1 + true arrows & 46.4 [40.8, 51.9] & 140 & 32 & 21 \\
+3 & V2 + inverted arrows & 50.0 [44.7, 55.6] & 125 & 26 & 29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Stage 4, compact graph and length-matched filler (the 400 Study 2 edits).} Accuracy with 95\%
+cluster-bootstrap intervals, overall and by target kind.}
+\label{tab:stage4}
+\begin{tabular}{lrrr}
+\toprule
+Input & All edits \% [95\% CI] & Repeated targets \% [95\% CI] & Unique targets \% [95\% CI] \\
+\midrule
+S1 names (Study 2's input, run again) & 41.8 [37.0, 46.5] & 31.5 [25.0, 38.5] & 52.0 [44.5, 59.0] \\
+L1 + compact true graph & 43.2 [38.5, 48.2] & 35.5 [29.5, 41.5] & 51.0 [44.0, 58.0] \\
+L2 + compact inverted graph & 43.2 [38.8, 47.8] & 33.0 [26.5, 39.5] & 53.5 [46.5, 60.0] \\
+L3 + length-matched filler & 37.0 [32.2, 41.8] & 27.5 [21.5, 33.5] & 46.5 [39.5, 53.5] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Every pre-registered confirmatory test.} Differences in percentage points with 95\% cluster-bootstrap
+intervals. $p$: exact McNemar on paired edits, Holm-adjusted within each experiment; H3 uses a within-scene permutation
+test. ``Supported'' needs an adjusted $p < .05$ in the predicted direction. A test that is not significant does not
+show that the two inputs are equivalent.}
+\label{tab:tests}
+\begin{tabular}{llrrl}
+\toprule
+RQ & Test & Difference [95\% CI] & $p$ & Outcome \\
+\midrule
+RQ1 & H1: names vs neutral tags, houses & +10.8 [5.0, 16.4] & $<$.001 & Supported \\
+RQ1 & H1s: names vs neutral IDs, scenes & +15.5 [10.0, 20.8] & $<$.001 & Supported \\
+RQ2 & H2: + text relations vs names, houses & $-$2.8 [$-$8.3, 2.8] & .34 & Not supported \\
+RQ2 & G-A: + JSON graph vs names + boxes, houses & $-$6.9 [$-$11.7, $-$2.2] & .019 & Not supported (lower) \\
+RQ2 & H2s: + JSON graph vs names, scenes & $-$8.0 [$-$13.2, $-$2.8] & .009 & Not supported (lower) \\
+RQ2 & V-A: + drawn arrows vs drawn boxes, houses & +0.8 [$-$5.8, 7.5] & .85 & Not supported \\
+RQ2 & H-L1: + compact graph vs names, repeated & +4.0 [$-$3.0, 11.0] & .68 & Not supported \\
+RQ3 & H3: graph gain, repeated minus unique & $-$2.0 [$-$12.5, 8.5] & .78 & Not supported \\
+Use & G-B: true vs inverted JSON, houses & +2.5 [$-$1.7, 6.7] & .35 & No reliable difference \\
+Use & V-B: true vs inverted arrows, houses & $-$3.6 [$-$9.2, 1.9] & .47 & No reliable difference \\
+Use & H-L2: true vs inverted compact graph, repeated & +2.5 [$-$4.0, 9.0] & .68 & No reliable difference \\
+Length & H-L3: length-matched filler vs names, scenes & $-$4.8 [$-$9.8, 0.2] & .25 & Not supported \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Sensitivity check (not pre-registered): one Holm correction across all 12 confirmatory tests.} The
+pre-registered correction was within each experiment. Raw $p$: exact McNemar (H3: permutation).}
+\label{tab:holmall}
+\begin{tabular}{llrrr}
+\toprule
+Test & Contrast & Raw $p$ & Holm within experiment & Holm across all 12 \\
+\midrule
+H1s & Names vs neutral IDs, scenes & $<$.001 & $<$.001 & $<$.001 \\
+H1 & Names vs neutral tags, houses & $<$.001 & $<$.001 & .001 \\
+H2s & + JSON graph, scenes & .004 & .009 & .045 \\
+G-A & + JSON graph, houses & .010 & .019 & .087 \\
+H-L3 & Length-matched filler, scenes & .084 & .25 & .67 \\
+V-B & Arrows true vs inverted, houses & .24 & .47 & 1.00 \\
+H-L1 & + compact graph, repeated & .34 & .68 & 1.00 \\
+H2 & + text relations, houses & .34 & .34 & 1.00 \\
+G-B & JSON true vs inverted, houses & .35 & .35 & 1.00 \\
+H-L2 & Compact true vs inverted & .58 & .68 & 1.00 \\
+H3 & Repeated minus unique, scenes & .78 & .78 & 1.00 \\
+V-A & + drawn arrows, houses & .85 & .85 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

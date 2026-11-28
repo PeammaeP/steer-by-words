@@ -11,3 +11,9 @@ __pycache__/
 *.pyc
 .env
 .venv/
+# report: example images come from the datasets (licences: data/README.md) and are never committed; LaTeX build files
+report/figs/report/examples/
+report/*.aux
+report/*.log
+report/*.out
+report/*.pdf

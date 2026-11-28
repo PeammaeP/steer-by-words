@@ -55,6 +55,7 @@ changed success on 21% of edits (aggregate 43.8% vs 41.8%), so single outputs va
 | `scripts/` | `check_offline.sh` (no GPU), `serve_ollama.sh`, `run_experiments.sh` (all model runs), `reanalyze.sh` (recompute and compare) |
 | `results/` | Stored analysis outputs (aggregates only) |
 | `handoff/` | Pre-registrations (`07`, `10`, `11`, `13`, `17`), results reports (`09`, `12`, `14`, `15`, `18`), decisions and changelog |
+| `report/` | LaTeX source of the final report; its figures and tables are generated from `results/` |
 | `data/README.md` | How to fetch the two datasets (not included) |
 
 ## Reproduce
@@ -78,6 +79,8 @@ GPU (the study used one NVIDIA GB10; the 8-bit model file is about 10 GB, and ev
    the plain `qwen3-vl:8b` tag is the Thinking model.
 5. **Analysis.** `scripts/reanalyze.sh` recomputes every analysis from the run logs and compares the result with
    `results/`. The seeds are fixed, so the numbers match exactly.
+6. **Report figures and tables.** `uv run --no-project --with matplotlib --with numpy python report/figs/report/make_report_figures.py`
+   rebuilds them from `results/` (see `report/README.md`).
 
 Expect run-to-run variation even with greedy decoding (21% of single outcomes changed in our re-run of identical
 inputs); aggregate rates and the confirmatory conclusions are what a reproduction should be compared on.
