@@ -25,7 +25,8 @@ study1() {  # Study 1 (houses): probes, determinism check, pilot gate, then 8-bi
   for p in q8_0 q4_K_M; do for k in 1 2; do step $R harness/run_config.py config/rtx5080/01_determinism_$p.json; done
     step $R tools/compare_runs.py $(ls runs/rtx5080/determinism/$p/*.jsonl | tail -2); done   # exit 2 = a noise floor, recorded
   step $R harness/run_config.py config/rtx5080/02_pilot_q8_0.json || exit 1
-  step $R tools/pilot_decision.py --spg "$SPG" --out runs/rtx5080/pilot/pilot_decision.json "$(one runs/rtx5080/pilot/q8_0)"
+  J=$(one runs/rtx5080/pilot/q8_0) || exit 3
+  step $R tools/pilot_decision.py --spg "$SPG" --out runs/rtx5080/pilot/pilot_decision.json "$J"
   step $R harness/run_config.py config/rtx5080/03_pilot_q4_K_M.json
   [ "$(decision runs/rtx5080/pilot/pilot_decision.json)" = GO ] || { echo "STOP: pilot decision is not GO (a finding, not an error)"; exit 0; }
   step $R harness/run_config.py config/rtx5080/04_study1_q8_0.json
@@ -39,7 +40,8 @@ study2() {  # SketchyScene scenes: probe, pilot gate, then 400 edits x 5 inputs
   step $R harness/run_scenes.py config/study2/02_probe_q8_0.json || exit 1
   probe_ok runs/study2/probe/cache_ollama/calls_log.jsonl 5 || { echo "STOP: probe check failed"; exit 1; }
   step $R harness/run_scenes.py config/study2/03_pilot_q8_0.json || exit 1
-  step $R tools/pilot_decision_scenes.py --out runs/study2/pilot/pilot_decision.json "$(one runs/study2/pilot)"
+  J=$(one runs/study2/pilot) || exit 3
+  step $R tools/pilot_decision_scenes.py --out runs/study2/pilot/pilot_decision.json "$J"
   [ "$(decision runs/study2/pilot/pilot_decision.json)" = GO ] || { echo "STOP: pilot decision is not GO (a finding, not an error)"; exit 0; }
   step $R harness/run_scenes.py config/study2/04_study2_q8_0.json
 }
