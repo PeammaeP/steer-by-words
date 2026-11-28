@@ -17,3 +17,6 @@ report/*.aux
 report/*.log
 report/*.out
 report/*.pdf
+report/figs/report/*.svg
+report/figs/*.png
+report/figs/*.svg
