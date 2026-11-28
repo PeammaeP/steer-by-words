@@ -1,5 +1,9 @@
 # AGENTS.md
 
+> **Status, 28 Nov 2026.** This is the handoff written on 14 Nov, before any model run. All five experiments have since
+> run and been analysed; see `README.md` for the current state, `results/` for the numbers and `handoff/` 09–18 for
+> the reports. The rules below still apply.
+
 This repository is a research project in progress: Steer by Words (JAIST I665E). If your tool loads this file
 automatically, read `START_HERE.md` next, before you change anything.
 

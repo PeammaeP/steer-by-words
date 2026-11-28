@@ -37,3 +37,12 @@ uv run --isolated --no-project --with py7zr python -I -c "import py7zr; py7zr.Se
 - Class ids are the line numbers of `colorMap_46.txt` (0 = background, 1 = airplane, …, 46 = others). Checked
   visually on test scenes 1 and 2 by drawing instance boxes with their names.
 - Paper: C. Zou et al., "SketchyScene: Richly-Annotated Scene Sketches", ECCV 2018 (arXiv 1808.02473).
+- Instance boxes for Study 2 and Stage 4 (derived data under the same licence; keep it under `data/`):
+
+```bash
+for s in train val test; do
+  uv run --isolated --no-project --with scipy --with numpy python -I tools/ss_extract.py \
+      data/SketchyScene/SketchyScene-7k $s data/SketchyScene/derived/${s}_objects.json
+done
+sha256sum data/SketchyScene/derived/*_objects.json   # must equal "derived_sha256" in config/study2/*.json
+```

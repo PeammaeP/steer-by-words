@@ -1,0 +1,234 @@
+{
+ "tool": "tools/report_extras.py (28 Nov 2026)",
+ "status": "descriptive / post hoc",
+ "calls": {
+  "by_run": {
+   "study1_q8_0": {
+    "scored_rows": 1440,
+    "logged_calls": 1440,
+    "cache_hits": 0
+   },
+   "study1_q4_K_M": {
+    "scored_rows": 1440,
+    "logged_calls": 1440,
+    "cache_hits": 0
+   },
+   "stage1": {
+    "scored_rows": 1080,
+    "logged_calls": 1080,
+    "cache_hits": 0
+   },
+   "study2": {
+    "scored_rows": 2000,
+    "logged_calls": 2000,
+    "cache_hits": 0
+   },
+   "stage3": {
+    "scored_rows": 1080,
+    "logged_calls": 1080,
+    "cache_hits": 0
+   },
+   "stage4": {
+    "scored_rows": 1600,
+    "logged_calls": 1600,
+    "cache_hits": 0
+   }
+  },
+  "total_scored": 8640
+ },
+ "edit_reuse": {
+  "houses_study1_stage1_stage3_identical": true,
+  "scenes_study2_stage4_identical": true,
+  "house_edits": 360,
+  "scene_edits": 400
+ },
+ "rerun_same_input": {
+  "n": 400,
+  "same_input_hash": 400,
+  "identical_raw_answer": 34,
+  "same_class": 274,
+  "success_flips": 84,
+  "success_pct_study2": 43.75,
+  "success_pct_stage4": 41.75,
+  "success_flip_pct": 21.0
+ },
+ "flips_true_vs_inverted_stage4_all_pct": 24.5,
+ "wrong_part_c0": {
+  "total": 208,
+  "another_part": 137,
+  "only_house_body": 44,
+  "between_edits": 27
+ },
+ "study1_text_list_flaw": {
+  "houses": 60,
+  "houses_with_wrong_inside": 25,
+  "of_which_ordering_error": 24,
+  "statements": {
+   "body inside door": 18,
+   "body inside window": 6,
+   "window inside door": 1,
+   "body inside roof": 1
+  },
+  "clean_houses": 35,
+  "clean_edits": 210,
+  "C1_clean_pct": 34.76190476190476,
+  "C2_clean_pct": 32.857142857142854,
+  "C2_minus_C1_clean_pp": -1.9047619047619047
+ },
+ "overlap_check": {
+  "share_min_pct": 12.389380530973451,
+  "share_max_pct": 24.324324324324323,
+  "input_runs": 19,
+  "note": "19 input runs = 18 distinct inputs; Stage 4 re-ran Study 2's names input (S1)",
+  "shares": {
+   "study1_q8_0:C0": 17.94871794871795,
+   "study1_q8_0:C1": 21.428571428571427,
+   "study1_q8_0:C2": 17.204301075268816,
+   "study1_q8_0:C3": 12.658227848101266,
+   "stage1:GE": 22.22222222222222,
+   "stage1:GN": 12.389380530973451,
+   "stage1:GR": 18.39080459770115,
+   "study2:S0": 15.929203539823009,
+   "study2:S1": 16.0,
+   "study2:S2": 21.678321678321677,
+   "study2:S3": 19.626168224299064,
+   "study2:S4": 22.580645161290324,
+   "stage3:V0": 23.68421052631579,
+   "stage3:V1": 21.666666666666668,
+   "stage3:V2": 21.705426356589147,
+   "stage4:L1": 18.497109826589597,
+   "stage4:L2": 15.028901734104046,
+   "stage4:L3": 24.324324324324323,
+   "stage4:S1": 14.970059880239521
+  },
+  "contrasts": {
+   "H1 names, houses": {
+    "all_successes_pp": 10.833333333333334,
+    "overlap_removed_pp": 8.88888888888889
+   },
+   "H2 text relations, houses": {
+    "all_successes_pp": -2.7777777777777777,
+    "overlap_removed_pp": -1.3888888888888888
+   },
+   "names vs shuffled, houses": {
+    "all_successes_pp": 12.222222222222221,
+    "overlap_removed_pp": 9.166666666666666
+   },
+   "G-A JSON, houses": {
+    "all_successes_pp": -6.944444444444445,
+    "overlap_removed_pp": -9.166666666666666
+   },
+   "G-B JSON true vs inverted, houses": {
+    "all_successes_pp": 2.5,
+    "overlap_removed_pp": 0.8333333333333334
+   },
+   "H1s names, scenes": {
+    "all_successes_pp": 15.5,
+    "overlap_removed_pp": 13.0
+   },
+   "H2s JSON, scenes": {
+    "all_successes_pp": -8.0,
+    "overlap_removed_pp": -8.75
+   },
+   "names vs shuffled, scenes": {
+    "all_successes_pp": 17.0,
+    "overlap_removed_pp": 15.25
+   },
+   "JSON true vs inverted, scenes": {
+    "all_successes_pp": -3.0,
+    "overlap_removed_pp": -2.0
+   },
+   "V-A arrows, houses": {
+    "all_successes_pp": 0.8333333333333334,
+    "overlap_removed_pp": 1.1111111111111112
+   },
+   "V-B arrows true vs inverted": {
+    "all_successes_pp": -3.611111111111111,
+    "overlap_removed_pp": -3.0555555555555554
+   },
+   "H-L1 compact, repeated": {
+    "all_successes_pp": 4.0,
+    "overlap_removed_pp": 2.0
+   },
+   "H-L2 compact true vs inverted, repeated": {
+    "all_successes_pp": 2.5,
+    "overlap_removed_pp": 2.5
+   },
+   "H-L3 filler, all": {
+    "all_successes_pp": -4.75,
+    "overlap_removed_pp": -7.5
+   },
+   "H3 repeated minus unique, scenes": {
+    "all_successes_pp": -2.0,
+    "overlap_removed_pp": 0.5
+   }
+  }
+ },
+ "random_marks_mean_pct": {
+  "draws_per_edit": 2000,
+  "strict": 9.1875,
+  "one_axis": 23.84722222222222
+ },
+ "prompt_tokens_mean": {
+  "study2": {
+   "S0": 5823.705,
+   "S1": 5823.455,
+   "S2": 6530.205,
+   "S3": 5823.455,
+   "S4": 6530.205
+  },
+  "stage4": {
+   "L1": 5911.88,
+   "L2": 5911.88,
+   "L3": 6505.005,
+   "S1": 5823.455
+  }
+ },
+ "examples": {
+  "scene_first_names_correct_graph_wrong_instance": "train1362-r2",
+  "scene_names_correct_graph_wrong_instance": 9,
+  "scene_graph_correct_names_wrong_instance": 2,
+  "house_first_fixed_by_names": "t0007-h750",
+  "house_first_broken_by_names": "t0015-h740"
+ },
+ "selection": {
+  "spg": {
+   "sketches": 800,
+   "qualifying": 120,
+   "pilot_test_spare": [
+    50,
+    60,
+    10
+   ]
+  },
+  "sketchyscene": {
+   "scenes": 7265,
+   "qualifying": 1079,
+   "qualifying_test_split": 104,
+   "pilot_test": [
+    50,
+    100
+   ],
+   "test_splits": {
+    "train": 81,
+    "val": 7,
+    "test": 12
+   },
+   "objects_min_median_max": [
+    6,
+    11.0,
+    12
+   ],
+   "relations_per_graph_min_max": [
+    15,
+    66
+   ],
+   "compact_relations_min_max": [
+    2,
+    11
+   ],
+   "inside_edges": 457,
+   "inside_edges_larger_in_smaller": 13
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "tool": "tools/pilot_decision.py (14 Nov 2026)",
+ "rule": "perp",
+ "utc": "2026-11-16T05:48:21Z",
+ "model": "ollama-qwen3-vl:8b-instruct-q8_0",
+ "digest": "cc61569a61859d58022573b405f576b7efa9c50442ccc8acce62e9ec781fde0f",
+ "inputs": [
+  {
+   "path": "runs/rtx5080/pilot/q8_0/feasibility_ollama-qwen3-vl-8b-instruct-q8_0_20261116T051023Z.jsonl",
+   "sha256": "83f8f8a17cd2b9b6317b268fa2e7415ef95f8b8acdab9bb16d0bf9ec0cfc2ae1"
+  }
+ ],
+ "thresholds": {
+  "parse_min": 0.9,
+  "copy_max": 0.1,
+  "ceiling_C0": 0.8,
+  "alpha_each_input": 0.025,
+  "null_placements": 2000
+ },
+ "problems": [],
+ "per_input": {
+  "C0": {
+   "n": 50,
+   "success": 11,
+   "success_rate": 0.22,
+   "success_ci95": [
+    0.11526582603784813,
+    0.35961188856579007
+   ],
+   "parse": 48,
+   "parse_rate": 0.96,
+   "copied_example": 0,
+   "copy_rate": 0.0,
+   "null_size_matched_expected": 5.951,
+   "null_size_matched_p": 0.025111255686576416,
+   "null_size_matched_threshold": 12,
+   "null_3x3_expected": 4.6275,
+   "null_3x3_p": 0.00417800505411924
+  },
+  "C1": {
+   "n": 50,
+   "success": 20,
+   "success_rate": 0.4,
+   "success_ci95": [
+    0.26407839509453623,
+    0.5482059715208203
+   ],
+   "parse": 49,
+   "parse_rate": 0.98,
+   "copied_example": 0,
+   "copy_rate": 0.0,
+   "null_size_matched_expected": 6.0075,
+   "null_size_matched_p": 1.0193440868830747e-07,
+   "null_size_matched_threshold": 12,
+   "null_3x3_expected": 4.669,
+   "null_3x3_p": 1.6595168443696305e-09
+  }
+ },
+ "checks": {
+  "F1_format": true,
+  "F2_copy": true,
+  "F3_above_chance": true,
+  "C_ceiling_hit": false
+ },
+ "decision": "GO"
+}

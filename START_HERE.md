@@ -1,5 +1,9 @@
 # START HERE — Steer by Words (handoff, updated 14 Nov 2026 after the owner's decisions)
 
+> **Status, 28 Nov 2026.** This is the handoff written on 14 Nov, before any model run. All five experiments have since
+> run and been analysed; see `README.md` for the current state, `results/` for the numbers and `handoff/` 09–18 for
+> the reports. The rules below still apply.
+
 Read this file first. It is short on purpose. Details are in `handoff/`. Written by Claude (Anthropic) in the
 Claude cloud workspace for the next agent (OpenResearch on Ubuntu WSL2, Ollama, Qwen3-VL-8B, RTX 5080 16 GB; later
 two GB10 servers). Nothing in this package has been run on those machines.

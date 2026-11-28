@@ -1,7 +1,7 @@
 [project]
 name = "steer-by-words"
 version = "0.1.0"
-description = "Steer by Words, Study 1 harness (I665E, JAIST). Handoff of 13 Nov 2026."
+description = "Steer by Words: do semantic labels and spatial relations help a VLM place sketch edits? (JAIST I665E, 2026)"
 requires-python = ">=3.12"
 dependencies = [
     "numpy==2.5.3",

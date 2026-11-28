@@ -1,0 +1,112 @@
+{
+ "tool": "tools/pilot_decision_scenes.py (19 Nov 2026)",
+ "rule": "perp",
+ "utc": "2026-11-19T14:39:50Z",
+ "model": "ollama-qwen3-vl:8b-instruct-q8_0",
+ "sampling": {
+  "backend": "ollama",
+  "host": "http://127.0.0.1:11434",
+  "model": "qwen3-vl:8b-instruct-q8_0",
+  "digest": "cc61569a61859d58022573b405f576b7efa9c50442ccc8acce62e9ec781fde0f",
+  "ollama_version": "0.40.16",
+  "capabilities": [
+   "completion",
+   "vision",
+   "tools"
+  ],
+  "details": {
+   "parent_model": "dhiltgen/qwen3-vl:8b-instruct-q8_0-llamacpp",
+   "format": "gguf",
+   "family": "qwen3vl",
+   "families": [
+    "qwen3vl",
+    "clip"
+   ],
+   "parameter_size": "8.2B",
+   "quantization_level": "Q8_0",
+   "runner": "llamacpp"
+  },
+  "model_info": {
+   "general.architecture": "qwen3vl",
+   "general.parameter_count": 8190735360,
+   "qwen3vl.attention.head_count": 32,
+   "qwen3vl.attention.head_count_kv": 8,
+   "qwen3vl.block_count": 36,
+   "qwen3vl.context_length": 262144,
+   "qwen3vl.embedding_length": 4096
+  },
+  "options": {
+   "temperature": 0.0,
+   "num_ctx": 16384,
+   "num_predict": 4096,
+   "stop": [
+    "</answer>"
+   ],
+   "top_k": 1,
+   "seed": 20261104
+  },
+  "think": null,
+  "keep_alive": "30m",
+  "cache": true,
+  "max_prompt_frac": 0.9
+ },
+ "inputs": [
+  {
+   "path": "runs/study2/pilot/study2_pilot_ollama-qwen3-vl-8b-instruct-q8_0_20261119T130319Z.jsonl",
+   "sha256": "eccc7de42defdf04bf9a1e562f2945b8f5f28d3e7f028a9b8cfda8abbcad2b62"
+  }
+ ],
+ "thresholds": {
+  "parse_min": 0.9,
+  "copy_max": 0.1,
+  "ceiling_S0": 0.8,
+  "alpha_each_input": 0.025,
+  "null_placements": 2000
+ },
+ "problems": [],
+ "per_input": {
+  "S0": {
+   "n": 50,
+   "success": 17,
+   "success_rate": 0.34,
+   "success_ci95": [
+    0.2120547134353813,
+    0.48765248772158876
+   ],
+   "parse": 49,
+   "parse_rate": 0.98,
+   "copied_example": 0,
+   "copy_rate": 0.0,
+   "null_size_matched_expected": 7.043,
+   "null_size_matched_p": 0.00017250834077617403,
+   "null_size_matched_threshold": 13,
+   "null_3x3_expected": 5.2545,
+   "null_3x3_p": 3.7470515419179245e-06
+  },
+  "S1": {
+   "n": 50,
+   "success": 20,
+   "success_rate": 0.4,
+   "success_ci95": [
+    0.26407839509453623,
+    0.5482059715208203
+   ],
+   "parse": 47,
+   "parse_rate": 0.94,
+   "copied_example": 0,
+   "copy_rate": 0.0,
+   "null_size_matched_expected": 6.4335,
+   "null_size_matched_p": 3.514513398260322e-07,
+   "null_size_matched_threshold": 12,
+   "null_3x3_expected": 5.222,
+   "null_3x3_p": 1.843959965294643e-08
+  }
+ },
+ "checks": {
+  "F1_format": true,
+  "F2_copy": true,
+  "F3_above_chance": true,
+  "C_ceiling_hit": false
+ },
+ "decision": "GO"
+}
