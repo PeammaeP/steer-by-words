@@ -1,49 +1,90 @@
 # Steer by Words
 
 **Do semantic labels and spatial relations help a vision–language model place sketch edits?**
-Course project for JAIST I665E Human–AI Interaction Exercise II (2026), by THABUA Mahannop.
 
-A user asks an AI co-sketcher to *"add a cloud right of the window"*. The model (Qwen3-VL-8B-Instruct, run locally with
-Ollama, zero-shot, greedy decoding) answers with new strokes on SketchAgent's 50 × 50 grid (Vinker et al., CVPR 2025).
-An automatic rule checks whether the new strokes are where the request says. This repository holds the system that
-builds the model's input, calls the model, scores the answer and analyses the results, together with the run configs,
-the pre-registered plans and the stored results.
+Course project for JAIST I665E Human–AI Interaction Exercise II (2026).
 
-The question is whether giving the model more explicit structure helps: part or object **names**, **bounding boxes**,
-and **relations** between objects (a text list, a JSON scene graph, a graph drawn on the canvas, or a compact graph).
-Within each comparison only the input changes. Corrupted controls (shuffled names, inverted relations, a
-length-matched filler) test whether the *content* of the added information matters.
+### Overview
+
+Language-driven sketch editing requires vision–language models (VLMs) to translate natural language instructions into geometrically correct drawing actions.
+
+This study investigates whether explicit semantic and spatial structure improves this process. Using Qwen3-VL-8B-Instruct and SketchAgent's stroke-based editing protocol, we evaluate three types of information:
+
+- **Semantic information:** part and object labels.
+- **Spatial information:** object bounding boxes.
+- **Relational information:** textual relations, JSON scene graphs, visual graphs, and compact graphs.
+
+Controlled comparisons and corrupted-content conditions distinguish the benefits of structured information from the benefits of its correctness. A length-matched filler additionally examines the effect of added context.
+
+The repository provides the evaluation framework, experimental configurations, pre-registered plans, analysis scripts, and stored results.
 
 ## Results
+We conducted five pre-registered paired experiments across two sketch datasets, comprising 760 distinct editing tasks and 8,640 scored model calls (7,200 primary 8-bit calls and 1,440 exploratory 4-bit calls).
 
-Five pre-registered experiments, 8,640 scored model calls, two datasets: 60 SPG house sketches (360 edits) and 100
-SketchyScene scenes (400 edits). Metric: strict placement accuracy (correct direction, close enough, and overlapping the
-target on the perpendicular axis). Differences are in percentage points with 95% cluster-bootstrap intervals; p values
-are Holm-adjusted within each experiment unless marked.
+| Dataset | Sketches | Editing tasks |
+|---|---:|---:|
+| SPG | 60 | 360 |
+| SketchyScene | 100 | 400 |
+| **Total** | **160** | **760** |
 
-| Comparison (same edits, only the input changes) | Difference, pp [95% CI] | p |
-|---|---|---|
-| H1 names vs neutral ids, houses | +10.8 [5.0, 16.4] | <.001 |
-| H1s names vs neutral ids, scenes | +15.5 [10.0, 20.8] | <.001 |
-| names vs shuffled names, houses (check) | +12.2 [7.2, 17.2] | <.001 (uncorrected) |
-| names vs shuffled names, scenes (check) | +17.0 [12.0, 22.0] | <.001 (uncorrected) |
-| H2 + text relations vs names, houses | −2.8 [−8.3, 2.8] | .34 |
-| G-A + JSON graph vs names + boxes, houses | −6.9 [−11.7, −2.2] | .019 |
-| H2s + JSON graph vs names, scenes | −8.0 [−13.2, −2.8] | .009 |
-| V-A + drawn arrows vs drawn boxes, houses | +0.8 [−5.8, 7.5] | .85 |
-| H-L1 + compact graph vs names, repeated targets | +4.0 [−3.0, 11.0] | .68 |
-| G-B true vs inverted JSON, houses | +2.5 [−1.7, 6.7] | .35 |
-| true vs inverted JSON, scenes (check) | −3.0 [−7.2, 1.2] | .26 (uncorrected) |
-| V-B true vs inverted arrows, houses | −3.6 [−9.2, 1.9] | .47 |
-| H-L2 true vs inverted compact graph, repeated | +2.5 [−4.0, 9.0] | .68 |
-| H-L3 length-matched filler vs names, scenes | −4.8 [−9.8, 0.2] | .25 |
-| H3 repeated − unique targets, scenes | −2.0 [−12.5, 8.5] | .78 (permutation) |
+The primary metric is strict spatial placement accuracy, which evaluates direction, proximity, and perpendicular-axis overlap.
+All results in the following table are obtained using the 8-bit model.
 
-**Reading.** Correct names helped in both datasets, and shuffling them removed the gain. The relations we tested gave no
-reliable additional gain, and full JSON scene graphs lowered accuracy; the cause of that decrease is not established.
-True and inverted relations scored alike, which is no reliable evidence that their content improved placement; it is
-not evidence of equivalence. Scope: one model, zero-shot, placement only, no user study. Identical inputs run twice
-changed success on 21% of edits (aggregate 43.8% vs 41.8%), so single outputs vary. Full numbers: `results/`.
+| Comparison | Dataset | Δ (pp) | 95% CI | p-value |
+|---|---|---:|---:|---:|
+| **Semantic Grounding** | | | | |
+| Correct labels vs. neutral identifiers | SPG | **+10.8** | [5.0, 16.4] | <0.001 |
+| Correct labels vs. neutral identifiers | SketchyScene | **+15.5** | [10.0, 20.8] | <0.001 |
+| **Relational Grounding** | | | | |
+| Textual relations vs. semantic labels | SPG | −2.8 | [−8.3, 2.8] | 0.340 |
+| Full JSON graph vs. labels and boxes | SPG | **−6.9** | [−11.7, −2.2] | 0.019 |
+| Full JSON graph vs. semantic labels | SketchyScene | **−8.0** | [−13.2, −2.8] | 0.009 |
+| Visual relation arrows vs. drawn boxes | SPG | +0.8 | [−5.8, 7.5] | 0.850 |
+| Compact graph vs. semantic labels (repeated targets) | SketchyScene | +4.0 | [−3.0, 11.0] | 0.680 |
+| **Referential Ambiguity** | | | | |
+| Full-graph effect: repeated vs. unique targets | SketchyScene | −2.0 | [−12.5, 8.5] | 0.780‡ |
+| **Information Correctness** | | | | |
+| Correct vs. shuffled semantic labels | SPG | **+12.2** | [7.2, 17.2] | <0.001† |
+| Correct vs. shuffled semantic labels | SketchyScene | **+17.0** | [12.0, 22.0] | <0.001† |
+| Correct vs. inverted JSON relations | SPG | +2.5 | [−1.7, 6.7] | 0.350 |
+| Correct vs. inverted JSON relations | SketchyScene | −3.0 | [−7.2, 1.2] | 0.260† |
+| Correct vs. inverted visual relations | SPG | −3.6 | [−9.2, 1.9] | 0.470 |
+| Correct vs. inverted compact relations (repeated targets) | SketchyScene | +2.5 | [−4.0, 9.0] | 0.680 |
+| **Additional Context** | | | | |
+| Length-matched filler vs. semantic labels | SketchyScene | −4.8 | [−9.8, 0.2] | 0.250 |
+
+**Note:** Δ denotes the paired difference in strict placement accuracy in percentage points (pp). Confidence intervals are estimated using sketch-level cluster bootstrapping (10,000 resamples). Bold values indicate statistically significant differences under the reported tests. All p-values are Holm-adjusted within each experiment unless otherwise indicated.
+
+- † Unadjusted pre-registered manipulation check.
+- ‡ Within-scene permutation test.
+- Non-significant differences do not establish equivalence.
+
+### Key Findings
+
+- **Semantic labels improve spatial placement.** Correct labels increase accuracy by 10.8 percentage points in SPG and 15.5 percentage points in SketchyScene. Shuffling labels removes these gains.
+
+- **Explicit spatial relations provide no reliable additional benefit.** None of the four relational representations significantly improves placement accuracy over its corresponding control.
+
+- **Full scene graphs can degrade performance.** Full JSON scene graphs reduce accuracy by 6.9 and 8.0 percentage points under the primary analysis.
+
+- **Relational correctness does not reliably improve placement.** Correct relations do not significantly outperform inverted relations across the evaluated formats.
+
+- **Referential ambiguity remains unresolved.** Full scene graphs provide no reliable greater benefit for repeated-object references than for unique references.
+
+- **Inference variability remains substantial.** Repeated evaluations of identical inputs change 21% of individual placement outcomes despite greedy decoding.
+
+## Limitations
+
+- Evaluation is limited to one vision–language model and two sketch datasets.
+- The geometric placement metric has not been validated against human judgements.
+- Semantic labels and spatial representations are derived from dataset annotations rather than automatically extracted.
+- Editing instructions are template-based, and no user study was conducted.
+- Non-significant differences do not establish equivalence between representations.
+- The cause of performance degradation under full scene graphs remains unresolved.
+
+### Takeaway
+
+The benefits of structured representations in visual understanding do not necessarily transfer to geometric action generation.
 
 ## Repository map
 
@@ -78,7 +119,7 @@ GPU (the study used one NVIDIA GB10; the 8-bit model file is about 10 GB, and ev
    and Study 1 and Study 2 refuse to start without a GO from their pilot gates. Use only `qwen3-vl:8b-instruct-*` tags:
    the plain `qwen3-vl:8b` tag is the Thinking model.
 5. **Analysis.** `scripts/reanalyze.sh` recomputes every analysis from the run logs and compares the result with
-   `results/`. The seeds are fixed, so the numbers match exactly.
+   `results/`. The analysis scripts deterministically reproduce the reported statistics from the original run logs. The original run logs are not redistributed because they contain       dataset-derived content. New model runs may produce different individual outputs despite fixed seeds and greedy decoding.
 6. **Report figures and tables.** `uv run --no-project --with matplotlib --with numpy python report/figs/report/make_report_figures.py`
    rebuilds them from `results/` (see `report/README.md`).
 
